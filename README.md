@@ -1,8 +1,8 @@
 # Brevant Consulting S.A.C. — Web
 
-**Desde un Excel bien hecho hasta un sistema a tu medida.**
+**Del papel y el Excel a una app que ordena tu negocio.**
 
-Web estática de Brevant Consulting (consultoría tecnológica, webs, cartas digitales QR/NFC, apps, automatización y agentes de IA para WhatsApp). Todos los botones y el formulario llevan al WhatsApp **+51 933 431 802**.
+Web estática de Brevant Consulting: apps de gestión con business analytics, páginas web, automatización de procesos (cotizaciones, facturación) y WhatsApp automatizado. Todos los botones y el formulario llevan al WhatsApp **+51 933 431 802**.
 
 ## Estructura
 
@@ -14,7 +14,7 @@ brevant-web/
 │   ├── 404.html
 │   ├── _headers          # Cabeceras de seguridad y caché
 │   ├── css/styles.css
-│   ├── js/main.js        # Formulario → WhatsApp, escalera, galerías, chat animado
+│   ├── js/main.js        # Formulario → WhatsApp, antes/después, panel de analítica, galerías
 │   ├── img/              # Imágenes WebP (versión grande y -sm para móvil)
 │   ├── fonts/            # Sora + Inter (self-hosted, sin Google Fonts)
 │   ├── robots.txt, sitemap.xml, site.webmanifest
@@ -61,4 +61,4 @@ Prueba local: `npx wrangler dev` → http://localhost:8787
 - Número de WhatsApp: constante `WA_NUMBER` en `public/js/main.js` y los `href="https://wa.me/51933431802"` de `index.html`.
 - Mensajes prellenados: atributo `data-wa="..."` de cada botón.
 - Si cambias la URL final (p. ej. dominio propio), actualiza `canonical`/`og:url` en `index.html`, `robots.txt` y `sitemap.xml`.
-- Tras cambiar CSS/JS, sube el número `?v=1` en `index.html` para refrescar la caché.
+- Tras cambiar CSS/JS, sube el número `?v=2` en `index.html` para refrescar la caché.

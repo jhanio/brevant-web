@@ -4,27 +4,35 @@
   'use strict';
 
   var WA_NUMBER = '51933431802';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
   var doc = document;
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
   root.classList.add('js');
 
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function onVisible(el, fn, threshold) {
+    if (!el) return;
+    if (!hasIO) { fn(); return; }
+    var o = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { o.disconnect(); fn(); }
+    }, { threshold: threshold || 0.3 });
+    o.observe(el);
+  }
 
   function waUrl(text) {
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
-  function setWa(a, text) {
-    a.setAttribute('href', waUrl(text));
+  /* ---------- Enlaces de WhatsApp con mensaje prellenado ---------- */
+  $$('[data-wa]').forEach(function (a) {
+    a.setAttribute('href', waUrl(a.getAttribute('data-wa')));
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener noreferrer');
-  }
-
-  /* ---------- Enlaces de WhatsApp con mensaje prellenado ---------- */
-  $$('[data-wa]').forEach(function (a) { setWa(a, a.getAttribute('data-wa')); });
+  });
 
   /* ---------- Header: fondo al hacer scroll ---------- */
   var header = $('.header');
@@ -53,7 +61,7 @@
 
   /* ---------- Animaciones de entrada ---------- */
   var reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if (hasIO && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
@@ -65,7 +73,7 @@
   }
 
   /* ---------- Navegación activa ---------- */
-  if ('IntersectionObserver' in window) {
+  if (hasIO) {
     var navLinks = $$('.nav a[href^="#"]');
     var tabLinks = $$('.svc-tabs a');
     var spy = new IntersectionObserver(function (entries) {
@@ -79,100 +87,181 @@
     $$('main section[id], .svc[id]').forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- Chat animado del hero ---------- */
-  var chat = $('#chatBody');
-  if (chat) {
-    var msgs = $$('.msg', chat);
-    if (reduceMotion) {
-      msgs.forEach(function (m) { m.classList.add('is-on'); });
-    } else {
-      var timers = [];
-      var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
-      var typing = doc.createElement('li');
-      typing.className = 'typing';
-      typing.setAttribute('aria-hidden', 'true');
-      typing.appendChild(doc.createElement('i'));
-      typing.appendChild(doc.createElement('i'));
-      typing.appendChild(doc.createElement('i'));
-
-      var play = function () {
-        msgs.forEach(function (m) { m.classList.remove('is-on'); m.hidden = true; });
-        var t = 500;
-        msgs.forEach(function (m) {
-          var out = m.classList.contains('msg--out');
-          later(function () {
-            typing.className = out ? 'typing typing--out' : 'typing';
-            chat.appendChild(typing);
-          }, t);
-          t += out ? 1300 : 900;
-          later(function () {
-            if (typing.parentNode) typing.parentNode.removeChild(typing);
-            m.hidden = false;
-            requestAnimationFrame(function () { m.classList.add('is-on'); });
-          }, t);
-          t += 700;
-        });
-        later(play, t + 6500);
+  /* ---------- Contadores del panel del hero ---------- */
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  if (!reduceMotion) {
+    $$('[data-count]').forEach(function (el) {
+      var target = Number(el.getAttribute('data-count'));
+      el.textContent = '0';
+      var t0 = null;
+      var dur = 1400;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
       };
-
-      var started = false;
-      var start = function () { if (!started) { started = true; play(); } };
-      if ('IntersectionObserver' in window) {
-        var cio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { start(); cio.disconnect(); } });
-        cio.observe(chat);
-      } else { start(); }
-    }
-  }
-
-  /* ---------- Escalera digital ---------- */
-  var LADDER = [
-    { k: 'Nivel 1 · El primer orden', t: 'Excel bien hecho',
-      d: 'Plantillas con fórmulas, validaciones y reportes automáticos. Dejas de sumar a mano y por fin confías en tus números.',
-      f: 'hoy usas cuaderno, hojas sueltas o un Excel que solo una persona entiende.' },
-    { k: 'Nivel 2 · Todo conectado', t: 'Herramientas conectadas',
-      d: 'Google Workspace o Microsoft 365 trabajando juntos: formularios que llenan tus hojas, correos y recordatorios automáticos, agenda compartida.',
-      f: 'tu equipo copia datos de un lado a otro y pierde tiempo en tareas repetidas.' },
-    { k: 'Nivel 3 · Que te encuentren', t: 'Presencia digital con QR y NFC',
-      d: 'Web, catálogo, carta digital o tarjeta de presentación digital. Tus clientes llegan con un escaneo o un toque y el enlace nunca cambia.',
-      f: 'tus clientes preguntan siempre lo mismo o no tienes dónde mostrar tus productos.' },
-    { k: 'Nivel 4 · Control total', t: 'App a tu medida',
-      d: 'Clientes, citas, inventario con QR, documentos y paneles en un solo lugar, con permisos para cada persona de tu equipo.',
-      f: 'tu operación creció y las hojas de cálculo ya no alcanzan.' },
-    { k: 'Nivel 5 · Atención que no duerme', t: 'Agente IA en WhatsApp',
-      d: 'Un asistente que responde con información aprobada de tu negocio, orienta, registra reservas y deriva a una persona cuando hace falta.',
-      f: 'recibes muchos mensajes y se te escapan clientes por responder tarde.' }
-  ];
-  var steps = $$('.step');
-  var panel = $('#ladderPanel');
-  function selectStep(i, focus) {
-    var s = LADDER[i];
-    steps.forEach(function (b, j) {
-      var on = i === j;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-      b.setAttribute('tabindex', on ? '0' : '-1');
+      setTimeout(function () { requestAnimationFrame(step); }, 500);
     });
-    if (focus) steps[i].focus();
-    $('#ladderKicker').textContent = s.k;
-    $('#ladderTitle').textContent = s.t;
-    $('#ladderText').textContent = s.d;
-    $('#ladderFor').textContent = s.f;
-    setWa($('#ladderCta'), 'Hola Brevant 👋 Quiero empezar por: ' + s.t + '.');
-    panel.classList.remove('is-swapping');
-    void panel.offsetWidth;
-    panel.classList.add('is-swapping');
   }
-  steps.forEach(function (b, i) {
-    b.addEventListener('click', function () { selectStep(i, false); });
-    b.addEventListener('keydown', function (e) {
+
+  /* ---------- Antes / Después ---------- */
+  var ba = $('#ba');
+  var sw = $('.switch');
+  var swOpts = $$('.switch__opt');
+  var userTouched = false;
+  function setState(state) {
+    ba.setAttribute('data-state', state);
+    sw.setAttribute('data-state', state);
+    swOpts.forEach(function (b) {
+      var on = b.getAttribute('data-state') === state;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  swOpts.forEach(function (b) {
+    b.addEventListener('click', function () { userTouched = true; setState(b.getAttribute('data-state')); });
+  });
+  // Al verla por primera vez, cambia sola a "Con Brevant" para mostrar la transformación.
+  if (!reduceMotion) {
+    onVisible(ba, function () {
+      setTimeout(function () { if (!userTouched) setState('despues'); }, 1800);
+    }, 0.35);
+  }
+
+  /* ---------- Panel de analítica (datos de ejemplo) ---------- */
+  var DATA = {
+    meses: ['Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'],
+    proyMeses: ['Dic', 'Ene'],
+    ingresos: [12.4, 13.1, 14.8, 15.2, 16.9, 18.4],
+    egresos: [9.1, 9.4, 10.2, 10.0, 10.8, 11.2],
+    proy: [19.6, 20.3]
+  };
+  var chart = $('#boardChart');
+  var legend = $('#boardLegend');
+  var W = 520, H = 320, PL = 58, PR = 10, PT = 22, PB = 34;
+
+  function el(name, attrs, parent) {
+    var n = doc.createElementNS(SVG_NS, name);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function txt(x, y, s, cls, anchor, parent) {
+    var t = el('text', { x: x, y: y, 'class': cls, 'text-anchor': anchor || 'middle' }, parent);
+    t.textContent = s;
+    return t;
+  }
+  function axes(max, step, labels) {
+    var ih = H - PT - PB;
+    for (var v = 0; v <= max + 0.001; v += step) {
+      var y = PT + ih - (v / max) * ih;
+      el('line', { x1: PL, x2: W - PR, y1: y, y2: y, 'class': 'gl' }, chart);
+      txt(PL - 8, y + 4, v === 0 ? '0' : 'S/ ' + v + 'k', 'tick', 'end', chart);
+    }
+    var iw = W - PL - PR;
+    var slot = iw / labels.length;
+    labels.forEach(function (m, i) { txt(PL + slot * i + slot / 2, H - 10, m, 'tick', 'middle', chart); });
+    return { ih: ih, slot: slot, y: function (val) { return PT + ih - (val / max) * ih; } };
+  }
+  function legendHTML(items) {
+    legend.textContent = '';
+    items.forEach(function (it) {
+      var s = doc.createElement('span');
+      s.className = 'lg ' + it[0];
+      s.textContent = it[1];
+      legend.appendChild(s);
+    });
+  }
+  function bar(x, y, w, h, cls, delay) {
+    var r = el('rect', { x: x, y: y, width: w, height: Math.max(h, 0), rx: 4, 'class': cls + (reduceMotion ? '' : ' anim') }, chart);
+    if (!reduceMotion) r.style.animationDelay = delay + 'ms';
+    return r;
+  }
+
+  var VIEWS = {
+    flujo: function () {
+      var a = axes(20, 5, DATA.meses);
+      var bw = Math.min(28, a.slot * 0.32);
+      DATA.meses.forEach(function (m, i) {
+        var cx = PL + a.slot * i + a.slot / 2;
+        bar(cx - bw - 2, a.y(DATA.ingresos[i]), bw, a.ih - (a.y(DATA.ingresos[i]) - PT), 'b-in', i * 70);
+        bar(cx + 2, a.y(DATA.egresos[i]), bw, a.ih - (a.y(DATA.egresos[i]) - PT), 'b-out', i * 70 + 40);
+      });
+      legendHTML([['lg--in', 'Ingresos'], ['lg--out', 'Egresos']]);
+      return 'Gráfico de barras: ingresos y egresos de junio a noviembre. Los ingresos crecen de S/ 12,400 a S/ 18,400.';
+    },
+    utilidad: function () {
+      var a = axes(8, 2, DATA.meses);
+      var bw = Math.min(40, a.slot * 0.45);
+      DATA.meses.forEach(function (m, i) {
+        var u = Math.round((DATA.ingresos[i] - DATA.egresos[i]) * 10) / 10;
+        var cx = PL + a.slot * i + a.slot / 2;
+        var y = a.y(u);
+        bar(cx - bw / 2, y, bw, a.ih - (y - PT), 'b-ut', i * 80);
+        var t = txt(cx, y - 8, 'S/ ' + u.toFixed(1) + 'k', 'val' + (reduceMotion ? '' : ' fade'), 'middle', chart);
+        if (!reduceMotion) t.style.animationDelay = (i * 80 + 300) + 'ms';
+      });
+      legendHTML([['lg--ut', 'Utilidad (ingresos − egresos)']]);
+      return 'Gráfico de barras: la utilidad mensual sube de S/ 3,300 en junio a S/ 7,200 en noviembre.';
+    },
+    proyeccion: function () {
+      var labels = DATA.meses.concat(DATA.proyMeses);
+      var a = axes(30, 5, labels);
+      var xs = labels.map(function (m, i) { return PL + a.slot * i + a.slot / 2; });
+      var real = DATA.ingresos;
+      var proj = [real[real.length - 1]].concat(DATA.proy);
+      var base = PT + a.ih;
+      el('rect', { x: xs[5] + a.slot / 2 - a.slot, y: PT, width: a.slot * 2.5, height: a.ih, 'class': 'zone' }, chart);
+      txt(xs[6] + a.slot / 2, PT + a.ih - 12, 'Proyección', 'tick', 'middle', chart);
+      var dReal = real.map(function (v, i) { return (i ? 'L' : 'M') + xs[i] + ' ' + a.y(v); }).join(' ');
+      var dProj = proj.map(function (v, i) { return (i ? 'L' : 'M') + xs[5 + i] + ' ' + a.y(v); }).join(' ');
+      el('path', { d: dReal + ' L' + xs[5] + ' ' + base + ' L' + xs[0] + ' ' + base + ' Z', 'class': 'area' + (reduceMotion ? '' : ' fade') }, chart);
+      el('path', { d: dProj + ' L' + xs[7] + ' ' + base + ' L' + xs[5] + ' ' + base + ' Z', 'class': 'area--proj' + (reduceMotion ? '' : ' fade') }, chart);
+      el('path', { d: dReal, 'class': 'ln' + (reduceMotion ? '' : ' fade') }, chart);
+      el('path', { d: dProj, 'class': 'ln ln--proj' + (reduceMotion ? '' : ' fade') }, chart);
+      real.forEach(function (v, i) { el('circle', { cx: xs[i], cy: a.y(v), r: 4.5, 'class': 'dot' }, chart); });
+      DATA.proy.forEach(function (v, i) {
+        el('circle', { cx: xs[6 + i], cy: a.y(v), r: 4.5, 'class': 'dot dot--proj' }, chart);
+        txt(xs[6 + i], i === 0 ? a.y(v) + 26 : a.y(v) - 14, 'S/ ' + v.toFixed(1) + 'k', 'val', 'middle', chart);
+      });
+      legendHTML([['lg--in', 'Ingresos reales'], ['lg--proj', 'Proyección']]);
+      return 'Gráfico de línea: ingresos de junio a noviembre y proyección de S/ 19,600 en diciembre y S/ 20,300 en enero.';
+    }
+  };
+
+  function renderView(name) {
+    if (!chart) return;
+    while (chart.lastChild) chart.removeChild(chart.lastChild);
+    var desc = el('desc', { id: 'boardChartDesc' }, chart);
+    desc.textContent = VIEWS[name]();
+  }
+
+  var board = $('.board');
+  var tabs = $$('.board__tabs button');
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    if (focus) tabs[i].focus();
+    renderView(tabs[i].getAttribute('data-view'));
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i, false); });
+    t.addEventListener('keydown', function (e) {
       var n = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % steps.length;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + steps.length) % steps.length;
-      if (e.key === 'Home') n = 0;
-      if (e.key === 'End') n = steps.length - 1;
-      if (n !== null) { e.preventDefault(); selectStep(n, true); }
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
     });
   });
+  if (chart) {
+    if (reduceMotion || !hasIO) renderView('flujo');
+    else onVisible(board, function () { renderView('flujo'); }, 0.25);
+  }
 
   /* ---------- Galerías de servicios ---------- */
   $$('[data-gallery]').forEach(function (g) {
@@ -191,7 +280,7 @@
           main.onload = function () { main.classList.remove('is-fading'); };
           setTimeout(function () { main.classList.remove('is-fading'); }, 600);
         };
-        reduceMotion ? swap() : setTimeout(swap, 180);
+        if (reduceMotion) swap(); else setTimeout(swap, 180);
       });
     });
   });
@@ -201,7 +290,7 @@
   $$('[data-service]').forEach(function (a) {
     a.addEventListener('click', function () {
       var v = a.getAttribute('data-service');
-      $$('option', select).forEach(function (o) { if (o.value === v || o.textContent === v) select.value = o.value || o.textContent; });
+      $$('option', select).forEach(function (o) { if (o.textContent === v) select.value = o.value; });
       setTimeout(function () { $('#f-nombre').focus({ preventScroll: true }); }, 700);
     });
   });
@@ -250,29 +339,29 @@
     return null;
   }
 
-  fMsg.addEventListener('input', function () { $('#c-msg').textContent = fMsg.value.length + ' / 500'; });
-  [fName, fTel, select].forEach(function (el) {
-    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
-    el.addEventListener('blur', function () { if (el.value) validate(el); });
-  });
-
-  function validate(el) {
-    if (el === fName) {
+  function validate(input) {
+    if (input === fName) {
       var n = clean(fName.value, 60);
       setErr(fName, 'e-nombre', !n ? 'Escribe tu nombre.' : (!validName(n) ? 'Usa solo letras (2 a 60 caracteres).' : ''));
-      return n && validName(n);
+      return !!n && validName(n);
     }
-    if (el === fTel) {
+    if (input === fTel) {
       var p = normPhone(fTel.value);
       setErr(fTel, 'e-tel', !fTel.value.trim() ? 'Escribe tu teléfono o WhatsApp.' : (!p ? 'Revisa el número (ej.: 987 654 321).' : ''));
       return !!p;
     }
-    if (el === select) {
-      setErr(select, 'e-servicio', select.value ? '' : 'Selecciona un servicio.');
+    if (input === select) {
+      setErr(select, 'e-servicio', select.value ? '' : 'Selecciona una opción.');
       return !!select.value;
     }
     return true;
   }
+
+  fMsg.addEventListener('input', function () { $('#c-msg').textContent = fMsg.value.length + ' / 500'; });
+  [fName, fTel, select].forEach(function (input) {
+    input.addEventListener('input', function () { if (input.getAttribute('aria-invalid') === 'true') validate(input); });
+    input.addEventListener('blur', function () { if (input.value) validate(input); });
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -301,15 +390,15 @@
 
     var name = clean(fName.value, 60);
     var phone = normPhone(fTel.value);
-    var service = clean(select.value, 80);
+    var service = clean(select.value, 90);
     var msg = clean(fMsg.value, 500);
 
     var text = 'Hola Brevant Consulting 👋\n' +
-      'Quiero solicitar una evaluación inicial.\n\n' +
+      'Quiero una consultoría para mi negocio.\n\n' +
       '• Nombre: ' + name + '\n' +
       '• Teléfono: ' + phone + '\n' +
-      '• Servicio: ' + service +
-      (msg ? '\n• Consulta: ' + msg : '') +
+      '• Necesito: ' + service +
+      (msg ? '\n• Hoy trabajo así: ' + msg : '') +
       '\n\n(Enviado desde la web de Brevant)';
 
     var url = waUrl(text);
