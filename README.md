@@ -1,4 +1,4 @@
-# Brevant Consulting S.A.C. — Web
+# Brevant Consulting — Web
 
 **Del papel y el Excel a una app que ordena tu negocio.**
 
