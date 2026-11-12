@@ -1,0 +1,5 @@
+# Reporte responsable de vulnerabilidades — Brevant Consulting S.A.C.
+Contact: https://wa.me/51933431802
+Expires: 2027-11-11T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://brevant-consulting.brevant.workers.dev/.well-known/security.txt

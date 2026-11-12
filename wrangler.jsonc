@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Debe coincidir con el nombre del Worker en el panel de Cloudflare.
+  "name": "brevant-consulting",
+  "compatibility_date": "2026-11-10",
+  "observability": { "enabled": true },
+  // Solo se publica la carpeta /public (README, wrangler y .git NO quedan expuestos).
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  // Desactiva URLs públicas de vista previa por versión.
+  "preview_urls": false
+}

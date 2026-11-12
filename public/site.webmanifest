@@ -1,0 +1,13 @@
+{
+  "name": "Brevant Consulting S.A.C.",
+  "short_name": "Brevant",
+  "lang": "es-PE",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#081a3a",
+  "theme_color": "#081a3a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

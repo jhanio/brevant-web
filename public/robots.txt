@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brevant-consulting.brevant.workers.dev/sitemap.xml
