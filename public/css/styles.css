@@ -347,6 +347,14 @@ button { font: inherit; }
 .project__body > p:not(.project__sector) { color: var(--muted); font-size: 16px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
 .tags li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); color: var(--muted); }
+/* Proyecto destacado: ocupa todo el ancho, captura a la izquierda y texto a la derecha */
+.project--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; }
+.project--wide .project__shot { padding-bottom: 14px; }
+.project--wide .project__shot > img:first-of-type { border-radius: 0 0 10px 10px; }
+.project--wide .project__phone { bottom: -24px; width: 18%; }
+.project--wide .project__body { display: flex; flex-direction: column; justify-content: center; padding: 36px 40px; }
+.project--wide .project__body > p + p { margin-top: 10px; }
+.project--wide .link { align-self: flex-start; }
 .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--blue); text-decoration: none; }
 .link svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 .link:hover svg { transform: translate(3px, -3px); }
@@ -685,6 +693,11 @@ button { font: inherit; }
   .svc--rev .svc__media { order: 0; }
   .svc__media { position: static; }
   .projects__grid { grid-template-columns: 1fr; }
+  .project--wide { display: block; }
+  .project--wide .project__shot { padding-bottom: 0; }
+  .project--wide .project__shot > img:first-of-type { border-radius: 0; }
+  .project--wide .project__phone { bottom: -40px; width: 22%; }
+  .project--wide .project__body { padding: 26px 28px 30px; }
   .process__in, .faq__in, .contact__in { grid-template-columns: 1fr; }
   .faq__in .sec-head { position: static; }
   .process__quote { left: 12px; right: 12px; }
@@ -719,7 +732,7 @@ button { font: inherit; }
   .svc__ctas .btn { width: 100%; }
   .next-project { padding: 24px; }
   .next-project .btn { width: 100%; }
-  .project__body { padding: 22px; }
+  .project__body, .project--wide .project__body { padding: 22px; }
   .footer__in { grid-template-columns: 1fr; }
   .wa-float { right: 14px; bottom: 14px; }
   .wa-float__btn { width: 58px; height: 58px; }
