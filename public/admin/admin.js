@@ -299,7 +299,7 @@
       active: $('#fActive').checked, permanent: $('#fPermanent').checked,
       starts_at: $('#fPermanent').checked ? null : fromLocalInput($('#fStart').value),
       ends_at: $('#fPermanent').checked ? null : fromLocalInput($('#fEnd').value),
-      duration: parseInt($('#fDuration').value, 10) || 6, priority: Number($('#fPriority').value),
+      duration: Math.round((parseFloat(String($('#fDuration').value).replace(',', '.')) || 4.5) * 2) / 2, priority: Number($('#fPriority').value),
       title: $('#fTitle').value.trim(), service_slug: sel.value || null,
       wa_message: $('#fWa').value.trim(), alt: $('#fAlt').value.trim()
     };
@@ -419,7 +419,7 @@
     $('#pcarName').textContent = b.title;
     $('#pcarInfo').textContent = (b.duration || 6) + ' s · ' + (svcName(b.service_slug) || 'sin servicio');
     $$('.pdot', $('#pcarDots')).forEach(function (d, j) { d.classList.toggle('is-on', j === pidx); });
-    if (plist.length > 1) ptimer = setTimeout(function () { show(pidx + 1); }, (b.duration || 6) * 1000);
+    if (plist.length > 1) ptimer = setTimeout(function () { show(pidx + 1); }, (b.duration || 4.5) * 1000);
   }
   pd.addEventListener('close', function () { clearTimeout(ptimer); });
   $('#previewAllBtn').addEventListener('click', function () { openPreview(null, true); });

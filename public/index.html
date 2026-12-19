@@ -24,9 +24,9 @@
 
   <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4">
+  <link rel="stylesheet" href="/css/styles.css?v=5">
   <script src="/js/main.js?v=3" defer></script>
-  <script src="/js/planes.js?v=1" defer></script>
+  <script src="/js/planes.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -91,6 +91,58 @@
   </header>
 
   <main id="contenido">
+    <!-- ============ CARRUSEL DE PROMOCIONES (se administra en /admin) ============ -->
+    <section class="promo-sec" aria-label="Promociones">
+      <div class="wrap">
+        <div class="promo" id="promo" role="region" aria-roledescription="carrusel" aria-label="Promociones de Brevant Consulting">
+          <div class="promo__view">
+            <ul class="promo__track">
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="1 de 9: Emprendedor Digital" data-duration="4.5" data-svc="emprendedor-digital" data-title="Emprendedor Digital" data-wa="Hola, estoy interesado en el paquete Emprendedor Digital. Me gustaría recibir más información sobre sus funcionalidades y precios.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Emprendedor%20Digital.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Emprendedor Digital: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/emprendedor-digital-sm.webp"><img src="/img/banners/emprendedor-digital.webp" width="1600" height="533" alt="Emprendedor Digital: página web profesional, contacto por WhatsApp y presencia digital 24/7 por S/ 349" decoding="async" fetchpriority="high"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="2 de 9: Catálogo Digital" data-duration="4.5" data-svc="catalogo-digital" data-title="Catálogo Digital" data-wa="Hola, estoy interesado en el paquete Catálogo Digital. Me gustaría recibir más información sobre sus funcionalidades y precios.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Cat%C3%A1logo%20Digital.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Catálogo Digital: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/catalogo-digital-sm.webp"><img src="/img/banners/catalogo-digital.webp" width="1600" height="533" alt="Catálogo Digital: productos y precios organizados, catálogo por categorías y consultas por WhatsApp por S/ 449" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="3 de 9: Tienda Digital Pro" data-duration="4.5" data-svc="tienda-digital-pro" data-title="Tienda Digital Pro" data-wa="Hola, estoy interesado en el paquete Tienda Digital Pro. Me gustaría recibir más información sobre sus funcionalidades y precios.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Tienda%20Digital%20Pro.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Tienda Digital Pro: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/tienda-digital-pro-sm.webp"><img src="/img/banners/tienda-digital-pro.webp" width="1600" height="533" alt="Tienda Digital Pro: carrito de compras, pedidos por WhatsApp y compra fácil desde el celular por S/ 599" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="4 de 9: Negocio Smart" data-duration="4.5" data-svc="negocio-smart" data-title="Negocio Smart" data-wa="Hola, estoy interesado en el paquete Negocio Smart. Me gustaría recibir más información sobre sus funcionalidades y precios.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Negocio%20Smart.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Negocio Smart: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/negocio-smart-sm.webp"><img src="/img/banners/negocio-smart.webp" width="1600" height="533" alt="Negocio Smart: panel administrativo, gestión de citas o pedidos y seguimiento de clientes por S/ 999" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="5 de 9: Business 360" data-duration="4.5" data-svc="business-360" data-title="Business 360" data-wa="Hola, estoy interesado en el paquete Business 360. Me gustaría recibir más información sobre sus funcionalidades y precios.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Business%20360.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Business 360: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/business-360-sm.webp"><img src="/img/banners/business-360.webp" width="1600" height="533" alt="Business 360: ventas e inventario, gestión de clientes y analítica de datos desde S/ 1,499" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="6 de 9: Consultoría tecnológica 1 a 1" data-duration="4.5" data-svc="consultoria-1a1" data-title="Consultoría tecnológica 1 a 1" data-wa="Hola, quiero agendar una Consultoría tecnológica 1 a 1 (S/ 100). ¿Qué horarios tienen disponibles?">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20quiero%20agendar%20una%20Consultor%C3%ADa%20tecnol%C3%B3gica%201%20a%201%20%28S/%20100%29.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultoría tecnológica 1 a 1: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/consultoria-1a1-sm.webp"><img src="/img/banners/consultoria-1a1.webp" width="1600" height="533" alt="Consultoría tecnológica 1 a 1: diagnóstico de tu negocio y asesoramiento personalizado por S/ 100" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="7 de 9: Automatización de procesos" data-duration="4.5" data-svc="automatizacion" data-title="Automatización de procesos" data-wa="Hola, estoy interesado en el servicio Automatización de procesos. Me gustaría recibir más información sobre lo que incluye y su precio.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Automatizaci%C3%B3n%20de%20procesos.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Automatización de procesos: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/automatizacion-sm.webp"><img src="/img/banners/automatizacion.webp" width="1600" height="533" alt="Automatización de procesos: registros automáticos y notificaciones inteligentes desde S/ 199" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="8 de 9: Sistema de reservas y citas" data-duration="4.5" data-svc="reservas-citas" data-title="Sistema de reservas y citas" data-wa="Hola, estoy interesado en el servicio Sistema de reservas y citas. Me gustaría recibir más información sobre lo que incluye y su precio.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Sistema%20de%20reservas%20y%20citas.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Sistema de reservas y citas: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/reservas-citas-sm.webp"><img src="/img/banners/reservas-citas.webp" width="1600" height="533" alt="Sistema de reservas y citas: reservas online, agenda digital y gestión de atenciones desde S/ 299" decoding="async" loading="lazy"></picture></a>
+            </li>
+            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="9 de 9: Mantenimiento y actualizaciones" data-duration="4.5" data-svc="mantenimiento" data-title="Mantenimiento y actualizaciones" data-wa="Hola, estoy interesado en el servicio Mantenimiento y actualizaciones. Me gustaría recibir más información sobre lo que incluye y su precio.">
+              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Mantenimiento%20y%20actualizaciones.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Mantenimiento y actualizaciones: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/mantenimiento-sm.webp"><img src="/img/banners/mantenimiento.webp" width="1600" height="533" alt="Mantenimiento y actualizaciones: contenidos, ajustes visuales y mejoras de configuración desde S/ 99" decoding="async" loading="lazy"></picture></a>
+            </li>
+            </ul>
+            <button class="promo__nav promo__prev" type="button" aria-label="Banner anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <button class="promo__nav promo__next" type="button" aria-label="Banner siguiente"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+          <div class="promo__bar">
+            <div class="promo__info" aria-live="polite"><b class="promo__name">Emprendedor Digital</b><span class="promo__price">S/ 349</span></div>
+            <div class="promo__ctrls">
+              <div class="promo__dots"></div>
+              <button class="promo__toggle" type="button" aria-pressed="false" aria-label="Pausar carrusel"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="promo__actions">
+              <button class="btn btn--line btn--sm promo__detail" type="button" data-detail="emprendedor-digital">Ver detalle</button>
+              <a class="btn btn--wa btn--sm promo__wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Lo quiero</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero__grid" aria-hidden="true"></div>
@@ -147,58 +199,6 @@
         <div class="marquee__track">
           <span>Registro de ventas</span><span>Control de inventario</span><span>Business analytics</span><span>Proyecciones</span><span>Cotizaciones automáticas</span><span>Facturación</span><span>Páginas web</span><span>WhatsApp que atiende</span><span>Citas agendadas</span><span>Excel → App</span>
           <span>Registro de ventas</span><span>Control de inventario</span><span>Business analytics</span><span>Proyecciones</span><span>Cotizaciones automáticas</span><span>Facturación</span><span>Páginas web</span><span>WhatsApp que atiende</span><span>Citas agendadas</span><span>Excel → App</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CARRUSEL DE PROMOCIONES (se administra en /admin) ============ -->
-    <section class="promo-sec" aria-label="Promociones">
-      <div class="wrap">
-        <div class="promo" id="promo" role="region" aria-roledescription="carrusel" aria-label="Promociones de Brevant Consulting">
-          <div class="promo__view">
-            <ul class="promo__track">
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="1 de 9: Emprendedor Digital" data-duration="6" data-svc="emprendedor-digital" data-title="Emprendedor Digital" data-wa="Hola, estoy interesado en el paquete Emprendedor Digital. Me gustaría recibir más información sobre sus funcionalidades y precios.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Emprendedor%20Digital.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Emprendedor Digital: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/emprendedor-digital-sm.webp"><img src="/img/banners/emprendedor-digital.webp" width="1600" height="533" alt="Emprendedor Digital: página web profesional, contacto por WhatsApp y presencia digital 24/7 por S/ 349" decoding="async" fetchpriority="high"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="2 de 9: Catálogo Digital" data-duration="6" data-svc="catalogo-digital" data-title="Catálogo Digital" data-wa="Hola, estoy interesado en el paquete Catálogo Digital. Me gustaría recibir más información sobre sus funcionalidades y precios.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Cat%C3%A1logo%20Digital.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Catálogo Digital: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/catalogo-digital-sm.webp"><img src="/img/banners/catalogo-digital.webp" width="1600" height="533" alt="Catálogo Digital: productos y precios organizados, catálogo por categorías y consultas por WhatsApp por S/ 449" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="3 de 9: Tienda Digital Pro" data-duration="6" data-svc="tienda-digital-pro" data-title="Tienda Digital Pro" data-wa="Hola, estoy interesado en el paquete Tienda Digital Pro. Me gustaría recibir más información sobre sus funcionalidades y precios.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Tienda%20Digital%20Pro.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Tienda Digital Pro: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/tienda-digital-pro-sm.webp"><img src="/img/banners/tienda-digital-pro.webp" width="1600" height="533" alt="Tienda Digital Pro: carrito de compras, pedidos por WhatsApp y compra fácil desde el celular por S/ 599" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="4 de 9: Negocio Smart" data-duration="6" data-svc="negocio-smart" data-title="Negocio Smart" data-wa="Hola, estoy interesado en el paquete Negocio Smart. Me gustaría recibir más información sobre sus funcionalidades y precios.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Negocio%20Smart.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Negocio Smart: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/negocio-smart-sm.webp"><img src="/img/banners/negocio-smart.webp" width="1600" height="533" alt="Negocio Smart: panel administrativo, gestión de citas o pedidos y seguimiento de clientes por S/ 999" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="5 de 9: Business 360" data-duration="6" data-svc="business-360" data-title="Business 360" data-wa="Hola, estoy interesado en el paquete Business 360. Me gustaría recibir más información sobre sus funcionalidades y precios.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20paquete%20Business%20360.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Business 360: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/business-360-sm.webp"><img src="/img/banners/business-360.webp" width="1600" height="533" alt="Business 360: ventas e inventario, gestión de clientes y analítica de datos desde S/ 1,499" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="6 de 9: Consultoría tecnológica 1 a 1" data-duration="6" data-svc="consultoria-1a1" data-title="Consultoría tecnológica 1 a 1" data-wa="Hola, quiero agendar una Consultoría tecnológica 1 a 1 (S/ 100). ¿Qué horarios tienen disponibles?">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20quiero%20agendar%20una%20Consultor%C3%ADa%20tecnol%C3%B3gica%201%20a%201%20%28S/%20100%29.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" target="_blank" rel="noopener noreferrer" aria-label="Consultoría tecnológica 1 a 1: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/consultoria-1a1-sm.webp"><img src="/img/banners/consultoria-1a1.webp" width="1600" height="533" alt="Consultoría tecnológica 1 a 1: diagnóstico de tu negocio y asesoramiento personalizado por S/ 100" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="7 de 9: Automatización de procesos" data-duration="6" data-svc="automatizacion" data-title="Automatización de procesos" data-wa="Hola, estoy interesado en el servicio Automatización de procesos. Me gustaría recibir más información sobre lo que incluye y su precio.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Automatizaci%C3%B3n%20de%20procesos.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Automatización de procesos: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/automatizacion-sm.webp"><img src="/img/banners/automatizacion.webp" width="1600" height="533" alt="Automatización de procesos: registros automáticos y notificaciones inteligentes desde S/ 199" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="8 de 9: Sistema de reservas y citas" data-duration="6" data-svc="reservas-citas" data-title="Sistema de reservas y citas" data-wa="Hola, estoy interesado en el servicio Sistema de reservas y citas. Me gustaría recibir más información sobre lo que incluye y su precio.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Sistema%20de%20reservas%20y%20citas.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Sistema de reservas y citas: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/reservas-citas-sm.webp"><img src="/img/banners/reservas-citas.webp" width="1600" height="533" alt="Sistema de reservas y citas: reservas online, agenda digital y gestión de atenciones desde S/ 299" decoding="async" loading="lazy"></picture></a>
-            </li>
-            <li class="promo__slide" role="group" aria-roledescription="banner" aria-label="9 de 9: Mantenimiento y actualizaciones" data-duration="6" data-svc="mantenimiento" data-title="Mantenimiento y actualizaciones" data-wa="Hola, estoy interesado en el servicio Mantenimiento y actualizaciones. Me gustaría recibir más información sobre lo que incluye y su precio.">
-              <a class="promo__link" href="https://wa.me/51933431802?text=Hola%2C%20estoy%20interesado%20en%20el%20servicio%20Mantenimiento%20y%20actualizaciones.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20lo%20que%20incluye%20y%20su%20precio." target="_blank" rel="noopener noreferrer" aria-label="Mantenimiento y actualizaciones: pedir por WhatsApp"><picture><source media="(max-width: 700px)" srcset="/img/banners/mantenimiento-sm.webp"><img src="/img/banners/mantenimiento.webp" width="1600" height="533" alt="Mantenimiento y actualizaciones: contenidos, ajustes visuales y mejoras de configuración desde S/ 99" decoding="async" loading="lazy"></picture></a>
-            </li>
-            </ul>
-            <button class="promo__nav promo__prev" type="button" aria-label="Banner anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
-            <button class="promo__nav promo__next" type="button" aria-label="Banner siguiente"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
-          </div>
-          <div class="promo__bar">
-            <div class="promo__info" aria-live="polite"><b class="promo__name">Emprendedor Digital</b><span class="promo__price">S/ 349</span></div>
-            <div class="promo__ctrls">
-              <div class="promo__dots"></div>
-              <button class="promo__toggle" type="button" aria-pressed="false" aria-label="Pausar carrusel"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-            </div>
-            <div class="promo__actions">
-              <button class="btn btn--line btn--sm promo__detail" type="button" data-detail="emprendedor-digital">Ver detalle</button>
-              <a class="btn btn--wa btn--sm promo__wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Lo quiero</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>

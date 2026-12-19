@@ -296,7 +296,7 @@
       li.setAttribute('role', 'group');
       li.setAttribute('aria-roledescription', 'banner');
       li.setAttribute('aria-label', (i + 1) + ' de ' + data.length + ': ' + (b.title || 'Promoción'));
-      li.dataset.duration = String(b.duration || 6);
+      li.dataset.duration = String(b.duration || 4.5);
       li.dataset.wa = b.wa_message || '';
       li.dataset.svc = b.service_slug || '';
       li.dataset.title = b.title || '';
@@ -355,7 +355,7 @@
   function schedule() {
     clearTimeout(timer);
     if (paused || hovering || slides.length < 2) return;
-    var secs = Math.max(2, Math.min(60, Number(slides[idx].dataset.duration) || 6));
+    var secs = Math.max(2, Math.min(60, Number(slides[idx].dataset.duration) || 4.5));
     car.style.setProperty('--dur', secs + 's');
     var dot = dotsBox.children[idx];
     if (dot) { dot.classList.remove('run'); void dot.offsetWidth; dot.classList.add('run'); }

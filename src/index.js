@@ -142,7 +142,7 @@ function bannerFields(body, partial) {
   if ('service_slug' in body) set('service_slug', SERVICE_SLUGS.includes(body.service_slug) ? body.service_slug : null);
   if ('alt' in body) set('alt', clean(body.alt, 200));
   if ('wa_message' in body) set('wa_message', clean(body.wa_message, 500));
-  if ('duration' in body) set('duration_sec', Math.max(2, Math.min(60, parseInt(body.duration, 10) || 6)));
+  if ('duration' in body) set('duration_sec', Math.max(2, Math.min(60, Math.round((parseFloat(body.duration) || 4.5) * 2) / 2)));
   if ('priority' in body) set('priority', [-1, 0, 1].includes(Number(body.priority)) ? Number(body.priority) : 0);
   if ('active' in body) set('active', body.active ? 1 : 0);
   if ('permanent' in body) set('permanent', body.permanent ? 1 : 0);
@@ -264,7 +264,7 @@ async function adminRoutes(req, env, url) {
       const id = uuid();
       const ts = nowIso();
       await env.DB.prepare(`INSERT INTO banners (id, title, service_slug, image_url, image_mobile_url, alt, wa_message, duration_sec, sort_order, priority, active, permanent, starts_at, ends_at, created_at, updated_at)
-        VALUES (?, ?, NULL, ?, ?, ?, ?, 6, ?, 0, 0, 1, NULL, NULL, ?, ?)`)
+        VALUES (?, ?, NULL, ?, ?, ?, ?, 4.5, ?, 0, 0, 1, NULL, NULL, ?, ?)`)
         .bind(id, title, image_url, mob, title, 'Hola, vi su promoción ' + title + ' y me gustaría recibir más información.', order++, ts, ts).run();
       created.push(id);
     }

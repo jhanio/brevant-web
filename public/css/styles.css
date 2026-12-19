@@ -761,7 +761,16 @@ button { font: inherit; }
 /* =========================================================
    Carrusel de promociones
    ========================================================= */
-.promo-sec { padding: clamp(28px, 4vw, 48px) 0 0; background: var(--bg); }
+.promo-sec {
+  padding: 92px 0 clamp(20px, 3vw, 32px);
+  background: linear-gradient(180deg, var(--navy-950), var(--navy-900));
+}
+.promo-sec + .hero { padding-top: 0; }
+.promo-sec + .hero::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 220px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--navy-900), rgba(7, 22, 51, 0));
+}
+.promo-sec .promo { border-color: rgba(255, 255, 255, .12); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .7); }
 .promo {
   position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-900);
   box-shadow: var(--shadow); border: 1px solid var(--line);
@@ -816,7 +825,7 @@ button { font: inherit; }
 /* =========================================================
    Planes y precios
    ========================================================= */
-.plans { padding-top: clamp(56px, 7vw, 88px); }
+.plans { padding-top: clamp(64px, 8vw, 104px); }
 .need {
   display: grid; justify-items: center; gap: 14px; margin: -12px auto 40px; max-width: 980px; text-align: center;
 }
@@ -971,6 +980,7 @@ html.dlg-open { overflow: hidden; }
   .sd__grid { grid-template-columns: 1fr; }
   .sd__cta .btn { width: 100%; }
   .promo { border-radius: 18px; }
+  .promo-sec { padding-top: 88px; }
   .promo__link img { aspect-ratio: 3 / 1; }
   .promo__nav { display: none; }
   .promo__bar { padding: 12px 14px; gap: 10px; }
