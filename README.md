@@ -34,7 +34,15 @@ brevant-web/
    Build command: *(vacío)* · Deploy command: `npx wrangler deploy`.
 4. Queda en `https://brevant-consulting.brevant.workers.dev`. Cada `git push` a `main` vuelve a desplegar.
 
-Prueba local: `npx wrangler dev` → http://localhost:8787
+
+## Carrusel y panel administrativo (`/admin`)
+
+- La web muestra un carrusel con los banners **vigentes** (`GET /api/banners`). Cada banner abre WhatsApp con el mensaje del servicio.
+- En `https://brevant-consulting.brevant.workers.dev/admin/` → **Configurar carrusel**: subir varias imágenes a la vez, fechas y horas de inicio/fin (hora de Lima), segundos de visualización, permanente o temporal, prioridad y orden, activar/desactivar, mensaje de WhatsApp, vista previa (incluso en una fecha futura), duplicar, papelera con restauración y eliminación masiva. Las promociones vencidas se retiran solas.
+- Datos: Cloudflare D1 `brevant-db` (tablas `banners`, `audit_log`, esquema en `/migrations`). Imágenes subidas: KV `brevant-media`.
+- **Contraseña del panel:** secreto `ADMIN_PASSWORD` en Cloudflare → Workers & Pages → brevant-consulting → Settings → Variables and Secrets (tipo *Secret*). Nunca va en el código. Cambiarla cierra todas las sesiones abiertas.
+- Seguridad del panel: cookie `__Host-` HttpOnly + Secure + SameSite=Strict firmada (HMAC, 8 h), bloqueo de 15 min tras 5 intentos fallidos, cabecera anti-CSRF, validación del tipo real de cada imagen (máx. 3 MB), bitácora de acciones y `noindex`.
+- Prueba local: crea `.dev.vars` con `ADMIN_PASSWORD="..."`, ejecuta `npx wrangler d1 migrations apply brevant-db --local` y luego `npx wrangler dev`.
 
 ## Medidas de seguridad
 

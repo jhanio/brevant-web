@@ -1,7 +1,7 @@
-node_modules/
-.wrangler/
+*.log
+.DS_Store
 .dev.vars
 .env
 .env.*
-.DS_Store
-*.log
+.wrangler/
+node_modules/
