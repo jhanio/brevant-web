@@ -96,10 +96,14 @@
     $$('.side__item').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-view') === view); });
     if (view === 'home' || view === 'carrusel') load();
     if (view === 'bitacora') loadLog();
+    doc.dispatchEvent(new CustomEvent('admin:view', { detail: view }));
     window.scrollTo(0, 0);
   }
   $$('.side__item').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-view')); }); });
-  $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go')); }); });
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if (b) { e.preventDefault(); go(b.getAttribute('data-go')); }
+  });
 
   /* ---------- datos ---------- */
   var banners = [];
@@ -380,8 +384,11 @@
     openPreview([Object.assign({}, editing, f, { duration: f.duration })], false);
   });
 
-  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
-  $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-close]');
+    if (b && b.closest('dialog')) { b.closest('dialog').close(); return; }
+    if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
+  });
 
   /* ---------- vista previa del carrusel ---------- */
   var pd = $('#prevDlg'), ptimer = null, plist = [], pidx = 0, pAll = false;
@@ -438,6 +445,8 @@
       if (!ol.children.length) ol.appendChild(h('li', 'empty', 'Aún no hay actividad registrada.'));
     }).catch(function () {});
   }
+
+  window.BA = { api: api, h: h, $: $, $$: $$, go: go, fmt: fmt, waUrl: waUrl, SERVICES: SERVICES, svcName: svcName, alertErr: alertErr };
 
   /* ---------- inicio ---------- */
   api('/me').then(function (j) {

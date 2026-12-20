@@ -6,8 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Panel · Brevant Consulting</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/admin/admin.css?v=1">
-  <script src="/admin/admin.js?v=3" defer></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=2">
+  <script src="/admin/admin.js?v=4" defer></script>
+  <script src="/admin/crm.js?v=1" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -43,11 +44,11 @@
     <div class="layout">
       <nav class="side" aria-label="Módulos">
         <button type="button" class="side__item is-on" data-view="home">Inicio</button>
+        <button type="button" class="side__item" data-view="clientes">Clientes (CRM)</button>
+        <button type="button" class="side__item" data-view="proyectos">Proyectos y tareas</button>
         <button type="button" class="side__item" data-view="carrusel">Carrusel</button>
         <button type="button" class="side__item" data-view="bitacora">Bitácora</button>
-        <p class="side__label">En construcción · fase 2</p>
-        <span class="side__soon">Clientes (CRM)</span>
-        <span class="side__soon">Proyectos y tareas</span>
+        <p class="side__label">En construcción · fase 3</p>
         <span class="side__soon">Cotizaciones y ventas</span>
         <span class="side__soon">Servicios</span>
         <span class="side__soon">Marketing</span>
@@ -58,8 +59,20 @@
       <main class="main">
         <!-- Inicio -->
         <section class="view" id="view-home">
-          <h1>Hola 👋</h1>
-          <p class="lead">Desde aquí controlas qué promociones ven tus clientes en la página.</p>
+          <div class="view__head">
+            <div>
+              <h1>Hola, Jhanio 👋</h1>
+              <p class="lead">Lo que necesita tu atención hoy.</p>
+            </div>
+            <div class="view__actions"><button class="btn btn--primary" type="button" data-new-client>+ Nuevo cliente</button></div>
+          </div>
+          <div class="kpis" id="crmKpis"></div>
+          <div class="home-lists">
+            <section class="panel"><h2>Tareas vencidas</h2><ul class="mini-list" id="homeOverdue"></ul></section>
+            <section class="panel"><h2>Tareas de los próximos 7 días</h2><ul class="mini-list" id="homeSoon"></ul></section>
+            <section class="panel"><h2>Seguimientos pendientes</h2><ul class="mini-list" id="homeFollow"></ul></section>
+          </div>
+          <h2 class="sub">Carrusel de la página</h2>
           <div class="kpis" id="homeKpis"></div>
           <div class="cta-card">
             <div>
@@ -106,6 +119,67 @@
           <p class="empty" id="emptyMsg" hidden>No hay banners en este estado.</p>
         </section>
 
+
+        <!-- Clientes -->
+        <section class="view" id="view-clientes" hidden>
+          <div class="view__head">
+            <div>
+              <h1>Clientes</h1>
+              <p class="lead">Tu cartera de clientes y prospectos, ordenada por fecha de seguimiento.</p>
+            </div>
+            <div class="view__actions">
+              <a class="btn btn--line" href="/api/admin/clients.csv" download>Exportar a Excel (CSV)</a>
+              <button class="btn btn--primary" type="button" data-new-client>+ Nuevo cliente</button>
+            </div>
+          </div>
+          <div class="filters">
+            <input type="search" id="cSearch" placeholder="Buscar por nombre, negocio, celular, RUC…" aria-label="Buscar clientes">
+            <select id="cEstado" aria-label="Filtrar por estado"></select>
+            <div class="tabs" id="cTabs">
+              <button type="button" class="tab is-on" data-trash="0">Activos</button>
+              <button type="button" class="tab" data-trash="1">Papelera</button>
+            </div>
+          </div>
+          <div class="bulk" id="cBulk" hidden><span id="cBulkCount"></span><div class="bulk__btns" id="cBulkBtns"></div></div>
+          <div class="table table--clients" role="table" aria-label="Clientes">
+            <div class="crow crow--head" role="row">
+              <span><input type="checkbox" id="cSelAll" aria-label="Seleccionar todos"></span>
+              <span>Cliente</span><span>Estado</span><span>Servicio</span><span>Seguimiento</span><span>Saldo</span><span></span>
+            </div>
+            <div id="cRows"></div>
+          </div>
+          <p class="empty" id="cEmpty" hidden>No hay clientes aquí todavía.</p>
+        </section>
+
+        <!-- Ficha del cliente -->
+        <section class="view" id="view-cliente" hidden>
+          <button class="link back" type="button" data-go="clientes">← Volver a clientes</button>
+          <div id="clientDetail"></div>
+        </section>
+
+        <!-- Proyectos y tareas -->
+        <section class="view" id="view-proyectos" hidden>
+          <div class="view__head">
+            <div>
+              <h1>Proyectos y tareas</h1>
+              <p class="lead">Avance de cada proyecto y las tareas que tienes pendientes.</p>
+            </div>
+          </div>
+          <div class="tabs" id="pTabs">
+            <button type="button" class="tab is-on" data-ptab="proy">Proyectos</button>
+            <button type="button" class="tab" data-ptab="tareas">Tareas pendientes</button>
+          </div>
+          <div id="pProyectos"></div>
+          <div id="pTareas" hidden>
+            <div class="tabs tabs--sm" id="tFilter">
+              <button type="button" class="tab is-on" data-tf="vencidas">Vencidas</button>
+              <button type="button" class="tab" data-tf="semana">Próximos 7 días</button>
+              <button type="button" class="tab" data-tf="todas">Todas las pendientes</button>
+            </div>
+            <ul class="tasklist" id="pTaskList"></ul>
+          </div>
+        </section>
+
         <!-- Bitácora -->
         <section class="view" id="view-bitacora" hidden>
           <h1>Bitácora</h1>
@@ -115,6 +189,69 @@
       </main>
     </div>
   </div>
+
+
+  <!-- ============ CLIENTE ============ -->
+  <dialog class="dlg" id="clientDlg" aria-labelledby="clientDlgTitle">
+    <form class="dlg__box" id="clientForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="clientDlgTitle">Nuevo cliente</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="grid2">
+        <div class="fld"><label for="cfNombres">Nombres y apellidos *</label><input id="cfNombres" name="nombres" maxlength="120" required></div>
+        <div class="fld"><label for="cfNegocio">Nombre comercial del negocio</label><input id="cfNegocio" name="negocio" maxlength="120"></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="cfDoc">DNI o RUC</label><input id="cfDoc" name="doc_num" inputmode="numeric" maxlength="11" placeholder="8 u 11 dígitos"></div>
+        <div class="fld"><label for="cfCel">Celular</label><input id="cfCel" name="celular" type="tel" inputmode="tel" maxlength="16" placeholder="987654321"></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="cfEmail">Correo electrónico</label><input id="cfEmail" name="email" type="email" maxlength="120"></div>
+        <div class="fld"><label for="cfRubro">Rubro comercial</label><input id="cfRubro" name="rubro" maxlength="80" list="rubros" placeholder="Ej.: restaurante, ferretería"></div>
+      </div>
+      <datalist id="rubros"><option>Restaurante</option><option>Bodega o minimarket</option><option>Ferretería</option><option>Salud / consultorio</option><option>Belleza / salón</option><option>Educación / academia</option><option>Moda y accesorios</option><option>Artesanía</option><option>Construcción / metalmecánica</option><option>Servicios profesionales</option><option>Deporte</option><option>Turismo / hotel</option></datalist>
+      <div class="fld"><label for="cfDir">Dirección</label><input id="cfDir" name="direccion" maxlength="200"></div>
+      <div class="grid2">
+        <div class="fld"><label for="cfEstado">Estado comercial</label><select id="cfEstado" name="estado"></select></div>
+        <div class="fld"><label for="cfInteres">Servicio de interés</label><select id="cfInteres" name="servicio_interes"></select></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="cfPrimer">Fecha del primer contacto</label><input id="cfPrimer" name="primer_contacto" type="date"></div>
+        <div class="fld"><label for="cfSeg">Próximo seguimiento</label><input id="cfSeg" name="proximo_seguimiento" type="date"></div>
+      </div>
+      <div class="fld"><label for="cfNotas">Notas</label><textarea id="cfNotas" name="notas" rows="3" maxlength="2000"></textarea></div>
+      <p class="msg" id="clientMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar cliente</button></div>
+    </form>
+  </dialog>
+
+  <!-- ============ PROYECTO ============ -->
+  <dialog class="dlg" id="projectDlg" aria-labelledby="projectDlgTitle">
+    <form class="dlg__box" id="projectForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="projectDlgTitle">Nuevo proyecto</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="grid2">
+        <div class="fld"><label for="pfServicio">Servicio contratado</label><select id="pfServicio" name="servicio"></select></div>
+        <div class="fld"><label for="pfNombre">Nombre del proyecto *</label><input id="pfNombre" name="nombre" maxlength="120" required></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="pfEstado">Estado</label><select id="pfEstado" name="estado"></select></div>
+        <div class="fld"><label for="pfEnlace">Enlace de la web o app entregada</label><input id="pfEnlace" name="enlace" type="url" maxlength="300" placeholder="https://"></div>
+      </div>
+      <div class="grid4">
+        <div class="fld"><label for="pfCot">Importe cotizado (S/)</label><input id="pfCot" name="cotizado" inputmode="decimal"></div>
+        <div class="fld"><label for="pfCon">Importe contratado (S/)</label><input id="pfCon" name="contratado" inputmode="decimal"></div>
+        <div class="fld"><label for="pfAde">Adelanto (S/)</label><input id="pfAde" name="adelanto" inputmode="decimal"></div>
+        <div class="fld"><label for="pfPag">Total pagado (S/)</label><input id="pfPag" name="pagado" inputmode="decimal"></div>
+      </div>
+      <p class="saldo" id="pfSaldo"></p>
+      <div class="grid3">
+        <div class="fld"><label for="pfIni">Fecha de inicio</label><input id="pfIni" name="fecha_inicio" type="date"></div>
+        <div class="fld"><label for="pfEnt">Fecha de entrega</label><input id="pfEnt" name="fecha_entrega" type="date"></div>
+        <div class="fld"><label for="pfMant">Consultoría o mantenimiento hasta</label><input id="pfMant" name="mant_hasta" type="date"></div>
+      </div>
+      <label class="check" id="pfPlantillaRow"><input type="checkbox" id="pfPlantilla" checked> Crear la lista de tareas sugerida para este servicio</label>
+      <p class="msg" id="projectMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar proyecto</button></div>
+    </form>
+  </dialog>
 
   <!-- ============ CONFIGURAR BANNER ============ -->
   <dialog class="dlg" id="editDlg" aria-labelledby="editTitle">

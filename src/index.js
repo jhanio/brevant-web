@@ -15,65 +15,10 @@ const MAX_LOGIN_TRIES = 5;          // por IP cada 15 minutos
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const MAX_FILES = 12;
 const IMAGE_TYPES = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/avif': 'avif' };
-const SERVICE_SLUGS = ['emprendedor-digital', 'catalogo-digital', 'tienda-digital-pro', 'negocio-smart', 'business-360',
-  'consultoria-1a1', 'automatizacion', 'reservas-citas', 'mantenimiento', 'desarrollo-personalizado'];
+import { SEC_HEADERS, json, err, nowIso, uuid, enc, b64url, fromB64url, hmacKey, timingSafeEqualStr, clean, validIso, clientIp, audit, SERVICE_SLUGS } from './util.js';
+import { crmRoutes } from './crm.js';
 
-const SEC_HEADERS = {
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Cross-Origin-Resource-Policy': 'same-origin',
-  'X-Frame-Options': 'DENY',
-};
 
-/* ---------------- utilidades ---------------- */
-function json(data, status = 200, extra = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC_HEADERS, ...extra },
-  });
-}
-const err = (msg, status = 400) => json({ error: msg }, status);
-const nowIso = () => new Date().toISOString();
-const uuid = () => crypto.randomUUID();
-const enc = new TextEncoder();
-
-function b64url(buf) {
-  const bytes = buf instanceof ArrayBuffer ? new Uint8Array(buf) : buf;
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-function fromB64url(s) {
-  s = s.replace(/-/g, '+').replace(/_/g, '/');
-  while (s.length % 4) s += '=';
-  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-}
-async function hmacKey(env) {
-  const raw = await crypto.subtle.digest('SHA-256', enc.encode('brevant-session-v1:' + env.ADMIN_PASSWORD));
-  return crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
-}
-async function timingSafeEqualStr(a, b) {
-  // Compara hashes de igual longitud para no filtrar información por tiempo.
-  const [ha, hb] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(a)), crypto.subtle.digest('SHA-256', enc.encode(b))]);
-  const x = new Uint8Array(ha), y = new Uint8Array(hb);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-function clean(v, max) {
-  return String(v ?? '')
-    .normalize('NFC')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    .replace(/<[^>]*>/g, '')
-    .trim()
-    .slice(0, max);
-}
-function validIso(v) {
-  if (v === null || v === undefined || v === '') return null;
-  const d = new Date(v);
-  return isNaN(d.getTime()) ? undefined : d.toISOString();
-}
-function clientIp(req) { return req.headers.get('CF-Connecting-IP') || 'local'; }
 
 /* ---------------- sesión ---------------- */
 async function makeSession(env) {
@@ -104,14 +49,6 @@ function sameOrigin(req) {
   const host = new URL(req.url).origin;
   if (origin && origin !== host) return false;
   return req.headers.get('X-Brevant-Admin') === '1';
-}
-
-/* ---------------- bitácora ---------------- */
-async function audit(env, req, action, detail) {
-  try {
-    await env.DB.prepare('INSERT INTO audit_log (ts, action, detail, ip) VALUES (?, ?, ?, ?)')
-      .bind(nowIso(), action, clean(detail, 500), clientIp(req)).run();
-  } catch { /* la bitácora nunca debe romper la operación */ }
 }
 
 /* ---------------- banners ---------------- */
@@ -356,6 +293,10 @@ async function adminRoutes(req, env, url) {
     const { results } = await env.DB.prepare('SELECT ts, action, detail, ip FROM audit_log ORDER BY id DESC LIMIT 100').all();
     return json({ items: results });
   }
+
+  // Clientes, proyectos, tareas, comentarios y archivos
+  const crm = await crmRoutes(req, env, path, method);
+  if (crm) return crm;
 
   return err('No encontrado', 404);
 }
