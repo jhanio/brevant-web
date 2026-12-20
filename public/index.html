@@ -24,7 +24,7 @@
 
   <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=8">
+  <link rel="stylesheet" href="/css/styles.css?v=9">
   <script src="/js/main.js?v=3" defer></script>
   <script src="/js/planes.js?v=5" defer></script>
 
@@ -79,9 +79,9 @@
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#planes">Planes y precios</a>
-        <a href="#servicios">Servicios</a>
+        <a href="#analitica">Demo</a>
         <a href="#proyectos">Proyectos</a>
-        <a href="#consultoria">Consultoría</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
         <a href="#faq">Preguntas</a>
         <a class="nav__cta-m btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant Consulting 👋 Quisiera información sobre sus servicios."><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
       </nav>
@@ -155,11 +155,6 @@
             <a class="btn btn--wa btn--lg" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant Consulting 👋 Hoy registro mi negocio en papel/Excel y quiero ordenarlo con una aplicación. ¿Podemos conversar?"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ordenar mi negocio</a>
             <a class="btn btn--ghost btn--lg" href="#planes">Ver planes y precios<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <ul class="hero__chips" aria-label="Lo que logras">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tu información siempre disponible, desde el celular</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ingresos, egresos y proyecciones en un solo panel</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Menos horas en tareas repetidas, más tiempo para tu negocio</li>
-          </ul>
         </div>
 
         <div class="hero__visual">
@@ -349,272 +344,6 @@
           </ul>
         </div>
 
-        <ul class="terms reveal" aria-label="Condiciones comerciales">
-          <li><svg aria-hidden="true"><use href="#i-receipt"/></svg><div><b>50% adelanto, 50% contra entrega</b><span>Pagas el saldo cuando recibes tu proyecto.</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-globe"/></svg><div><b>2 reuniones incluidas</b><span>Por Google Meet o Zoom, de hasta 45 minutos.</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>5 días para ajustes</b><span>Ajustes menores sin costo después de la entrega.</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Sin mensualidades obligatorias</b><span>Dominio y alojamiento se cotizan aparte si los necesitas.</span></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ DOLORES ============ -->
-    <section class="pains section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="eyebrow">¿Te identificas?</p>
-          <h2>Tu negocio crece, pero la información sigue en el cuaderno.</h2>
-        </div>
-        <div class="pains__grid">
-          <article class="pain reveal">
-            <span class="pain__ico"><svg aria-hidden="true"><use href="#i-paper"/></svg></span>
-            <h3>Todo anotado en papel</h3>
-            <p>Ventas, fiados y pedidos escritos a mano. Si se pierde la hoja o falta quien la llenó, se pierde la información.</p>
-          </article>
-          <article class="pain reveal">
-            <span class="pain__ico"><svg aria-hidden="true"><use href="#i-grid"/></svg></span>
-            <h3>Cuadros de Excel sueltos</h3>
-            <p>Archivos con versiones distintas y fórmulas rotas. Saber cuánto ganaste en el mes te toma una tarde.</p>
-          </article>
-          <article class="pain reveal">
-            <span class="pain__ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
-            <h3>Horas haciendo lo mismo</h3>
-            <p>Cotizaciones, facturas y reportes armados a mano, uno por uno, todas las semanas.</p>
-          </article>
-          <article class="pain reveal">
-            <span class="pain__ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
-            <h3>WhatsApp sin orden</h3>
-            <p>Clientes esperando respuesta, citas que se cruzan y ventas que se enfrían mientras atiendes otra cosa.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ANTES / DESPUÉS ============ -->
-    <section class="change section section--tint" id="cambio">
-      <div class="wrap">
-        <div class="change__head reveal">
-          <div class="sec-head">
-            <p class="eyebrow">Lo que cambia</p>
-            <h2>Mismo negocio. <span class="grad-ink">Otra forma de trabajar.</span></h2>
-            <p>Mueve el interruptor y mira cómo se transforma tu día a día.</p>
-          </div>
-          <div class="switch" role="group" aria-label="Comparar antes y después">
-            <button type="button" class="switch__opt is-on" data-state="antes" aria-pressed="true">Así trabajas hoy</button>
-            <button type="button" class="switch__opt" data-state="despues" aria-pressed="false">Con Brevant</button>
-            <span class="switch__thumb" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <div class="ba" id="ba" data-state="antes" aria-live="polite">
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
-            <h3>Ventas</h3>
-            <p class="ba__antes">Las anotas en el cuaderno y las sumas al cierre del día.</p>
-            <p class="ba__despues">Registras cada venta en segundos desde el celular y el total se calcula solo.</p>
-          </article>
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
-            <h3>Inventario</h3>
-            <p class="ba__antes">Cuentas a mano y te enteras tarde de lo que falta.</p>
-            <p class="ba__despues">Stock al día, con alertas antes de quedarte sin producto.</p>
-          </article>
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <h3>Tus números</h3>
-            <p class="ba__antes">No sabes con certeza cuánto entra, cuánto sale ni cuánto ganas.</p>
-            <p class="ba__despues">Un panel te muestra ingresos, egresos, utilidad y proyecciones.</p>
-          </article>
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
-            <h3>Cotizaciones y facturación</h3>
-            <p class="ba__antes">Copias la misma plantilla y digitas los datos dos veces.</p>
-            <p class="ba__despues">Se generan automáticamente con tus datos y salen listas para enviar.</p>
-          </article>
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
-            <h3>Atención por WhatsApp</h3>
-            <p class="ba__antes">Respondes lo mismo todo el día y se te escapan clientes.</p>
-            <p class="ba__despues">Tu WhatsApp atiende, ofrece tus servicios y agenda citas aunque estés ocupado.</p>
-          </article>
-          <article class="ba__card reveal">
-            <span class="ba__ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
-            <h3>Presencia digital</h3>
-            <p class="ba__antes">Te buscan en internet y no encuentran nada profesional.</p>
-            <p class="ba__despues">Una web que muestra tus productos y servicios y lleva directo a tu WhatsApp.</p>
-          </article>
-        </div>
-
-        <div class="change__cta reveal">
-          <p>¿Cuál de estos cambios necesitas primero?</p>
-          <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero empezar a trabajar 'Con Brevant'. ¿Por dónde me recomiendan empezar?"><svg aria-hidden="true"><use href="#i-wa"/></svg>Te ayudamos a decidir</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICIOS ============ -->
-    <section class="services section" id="servicios">
-      <div class="wrap">
-        <div class="sec-head sec-head--center reveal">
-          <p class="eyebrow">Servicios</p>
-          <h2>Todo lo que tu negocio necesita para dejar el papel atrás.</h2>
-        </div>
-
-        <nav class="svc-tabs reveal" aria-label="Ir a un servicio">
-          <a href="#svc-apps"><b>01</b>Apps y analítica</a>
-          <a href="#svc-web"><b>02</b>Páginas web</a>
-          <a href="#svc-auto"><b>03</b>Automatización</a>
-          <a href="#svc-wa"><b>04</b>WhatsApp</a>
-        </nav>
-
-        <!-- 01 Apps + Analytics -->
-        <article class="svc reveal" id="svc-apps">
-          <div class="svc__media">
-            <div class="gallery" data-gallery>
-              <img class="gallery__main" src="/img/apps-menos-tareas.webp" srcset="/img/apps-menos-tareas-sm.webp 760w, /img/apps-menos-tareas.webp 1400w" sizes="(max-width: 980px) 92vw, 52vw" width="1400" height="788" alt="Aplicación de gestión con módulos de clientes, citas, inventario y reportes en laptop y tablet" loading="lazy" decoding="async">
-              <div class="gallery__thumbs">
-                <button type="button" class="is-active" data-src="/img/apps-menos-tareas.webp" data-sm="/img/apps-menos-tareas-sm.webp" data-alt="Aplicación de gestión con módulos de clientes, citas, inventario y reportes en laptop y tablet" aria-label="Ver imagen 1"><img src="/img/apps-menos-tareas-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/apps-inventario-qr.webp" data-sm="/img/apps-inventario-qr-sm.webp" data-alt="Aplicación de inventario: un trabajador escanea el QR de una estantería y registra entradas y salidas" aria-label="Ver imagen 2"><img src="/img/apps-inventario-qr-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/consultoria-equipo-avanza.webp" data-sm="/img/consultoria-equipo-avanza-sm.webp" data-alt="Consultora de Brevant enseñando a una pareja de bodegueros a usar su aplicación en una tablet" aria-label="Ver imagen 3"><img src="/img/consultoria-equipo-avanza-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <div class="svc__body">
-            <p class="svc__n">01 · Aplicaciones de gestión + Business Analytics</p>
-            <h3>Tu información, siempre disponible.</h3>
-            <p class="svc__lead">Mediante una consultoría entendemos tu proceso y creamos una aplicación a tu medida para registrar tus ventas, tu inventario o los datos importantes que necesites, desde el celular o la computadora.</p>
-            <ul class="checks checks--2">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Registro de ventas:</b> fecha, producto, cliente y medio de pago en segundos.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Control de inventario:</b> entradas, salidas, existencias y alertas de stock bajo.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Datos que importan:</b> clientes, pedidos, pendientes o lo que tu negocio necesite registrar.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Business analytics:</b> dónde ingresa y dónde sale tu dinero, en paneles claros.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Proyecciones:</b> tendencias de ventas y gastos para planificar compras y metas.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Usuarios y permisos:</b> cada persona registra y ve solo lo que le corresponde.</span></li>
-            </ul>
-            <details class="more">
-              <summary>¿Y lo que ya tengo en papel o Excel?</summary>
-              <p>Lo pasamos a tu aplicación: ordenamos tus cuadros de Excel, cargamos tus productos, clientes y saldos, y dejamos todo listo para que empieces a registrar desde el primer día. También podemos usar códigos QR en productos y estanterías para registrar entradas y salidas con el celular.</p>
-            </details>
-            <blockquote class="example"><span>Ejemplo</span>Una bodega registra sus ventas desde el celular. Al cierre del mes ve qué productos le dejan más margen, cuánto gastó en proveedores y cuánto proyecta vender el mes siguiente.</blockquote>
-            <p class="deliver"><b>Qué recibes:</b> aplicación configurada con tus datos, panel de analítica, usuarios y permisos, pruebas y capacitación. Usamos Google Workspace, Microsoft 365 o desarrollo a medida, según lo que más te convenga.</p>
-            <div class="svc__ctas">
-              <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero una aplicación para registrar mis ventas/inventario y ver mis números con analítica."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero mi aplicación</a>
-              <a class="btn btn--line" href="#contacto" data-service="Aplicación para ventas, inventario o registros">Usar el formulario</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 02 Webs -->
-        <article class="svc svc--rev reveal" id="svc-web">
-          <div class="svc__media">
-            <div class="gallery" data-gallery>
-              <img class="gallery__main" src="/img/web-primera-impresion.webp" srcset="/img/web-primera-impresion-sm.webp 760w, /img/web-primera-impresion.webp 1400w" sizes="(max-width: 980px) 92vw, 52vw" width="1400" height="788" alt="Desarrollo web: una gran primera impresión con webs y catálogos que invitan a contactarte" loading="lazy" decoding="async">
-              <div class="gallery__thumbs">
-                <button type="button" class="is-active" data-src="/img/web-primera-impresion.webp" data-sm="/img/web-primera-impresion-sm.webp" data-alt="Desarrollo web: una gran primera impresión con webs y catálogos que invitan a contactarte" aria-label="Ver imagen 1"><img src="/img/web-primera-impresion-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/web-carta-digital-qr-nfc.webp" data-sm="/img/web-carta-digital-qr-nfc-sm.webp" data-alt="Carta digital con QR y NFC en la mesa de una cafetería: actualiza tus platos y conserva el mismo enlace" aria-label="Ver imagen 2"><img src="/img/web-carta-digital-qr-nfc-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/web-tarjeta-digital-nfc.webp" data-sm="/img/web-tarjeta-digital-nfc-sm.webp" data-alt="Tarjeta digital con QR y NFC: tu contacto, catálogo y redes en un solo lugar" aria-label="Ver imagen 3"><img src="/img/web-tarjeta-digital-nfc-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <div class="svc__body">
-            <p class="svc__n">02 · Páginas web profesionales</p>
-            <h3>Una presencia digital que se ve profesional.</h3>
-            <p class="svc__lead">Diseñamos páginas web enfocadas en tus requerimientos: mostrar tus servicios y productos, transmitir confianza y llevar a tus clientes directo a tu WhatsApp.</p>
-            <ul class="checks checks--2">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Web corporativa o landing page</b> con tus servicios y canales de contacto.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Catálogo de productos</b> con fotos, características y precios.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Botones de WhatsApp</b> con mensajes listos para que te escriban.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cartas y tarjetas digitales</b> con acceso por QR o NFC.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Reservas o cotizaciones</b> desde la web, según tu proyecto.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Rápida, segura y adaptada al celular</b>, lista para aparecer en Google.</span></li>
-            </ul>
-            <details class="more">
-              <summary>¿Cómo funcionan el QR y el NFC?</summary>
-              <ul>
-                <li>Diseñamos códigos QR para tarjetas, mesas, vitrinas, empaques o material comercial.</li>
-                <li>Configuramos etiquetas o tarjetas NFC que abren tu web al acercar un celular compatible.</li>
-                <li>Actualizas el contenido cuando quieras y el QR o la etiqueta siguen funcionando igual.</li>
-              </ul>
-            </details>
-            <blockquote class="example"><span>Ejemplo</span>Un taller muestra sus trabajos terminados en una web con galería; el cliente elige el servicio y cotiza con un toque por WhatsApp.</blockquote>
-            <p class="deliver"><b>Qué recibes:</b> web publicada y configurada, adaptada a celular, con tus textos, fotos y botones de contacto, más orientación para actualizarla.</p>
-            <div class="svc__ctas">
-              <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero una página web profesional para mostrar mis servicios/productos."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero mi página web</a>
-              <a class="btn btn--line" href="#contacto" data-service="Página web profesional">Usar el formulario</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03 Automatización -->
-        <article class="svc reveal" id="svc-auto">
-          <div class="svc__media">
-            <div class="gallery" data-gallery>
-              <img class="gallery__main" src="/img/apps-automatizacion.webp" srcset="/img/apps-automatizacion-sm.webp 760w, /img/apps-automatizacion.webp 1400w" sizes="(max-width: 980px) 92vw, 52vw" width="1400" height="788" alt="Automatización de procesos: formularios, documentos y agenda trabajando juntos con Google Workspace o Microsoft 365" loading="lazy" decoding="async">
-              <div class="gallery__thumbs">
-                <button type="button" class="is-active" data-src="/img/apps-automatizacion.webp" data-sm="/img/apps-automatizacion-sm.webp" data-alt="Automatización de procesos: formularios, documentos y agenda trabajando juntos con Google Workspace o Microsoft 365" aria-label="Ver imagen 1"><img src="/img/apps-automatizacion-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/consultoria-plan-claro.webp" data-sm="/img/consultoria-plan-claro-sm.webp" data-alt="Del desorden a un plan claro: procesos, herramientas y prioridades" aria-label="Ver imagen 2"><img src="/img/consultoria-plan-claro-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/consultoria-negocio-mejor.webp" data-sm="/img/consultoria-negocio-mejor-sm.webp" data-alt="Consultora de Brevant explicando a un dueño de cafetería cómo automatizar sus procesos" aria-label="Ver imagen 3"><img src="/img/consultoria-negocio-mejor-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <div class="svc__body">
-            <p class="svc__n">03 · Automatización de procesos</p>
-            <h3>Recupera las horas que pierdes en lo mismo.</h3>
-            <p class="svc__lead">Si tienes procesos repetitivos, como cotizaciones, facturación o reportes, los automatizamos para que sean prácticos y te devuelvan tiempo para gestionar tu negocio.</p>
-            <ul class="checks checks--2">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cotizaciones automáticas:</b> llenas unos datos y sale el PDF con tu marca, listo para enviar.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Facturación más ágil:</b> conectamos tus ventas con tu sistema de facturación para no digitar dos veces.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Reportes que se arman solos:</b> resumen diario, semanal o mensual en tu correo.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Formularios conectados:</b> pedidos y solicitudes que llegan ordenados a tu app u hoja.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Recordatorios automáticos:</b> cobros, vencimientos y seguimiento a clientes.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Documentos desde plantillas:</b> contratos, órdenes y constancias en un clic.</span></li>
-            </ul>
-            <blockquote class="example"><span>Ejemplo</span>En lugar de armar cada cotización en Word, escribes el cliente y los productos en el celular y el PDF sale con tus precios, tu logo y el total calculado.</blockquote>
-            <p class="deliver"><b>Qué recibes:</b> flujos automatizados funcionando, plantillas con tu marca, pruebas con casos reales y capacitación para tu equipo.</p>
-            <div class="svc__ctas">
-              <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero automatizar procesos repetitivos de mi negocio (cotizaciones, facturación o reportes)."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero automatizar</a>
-              <a class="btn btn--line" href="#contacto" data-service="Automatización de cotizaciones, facturación o procesos">Usar el formulario</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04 WhatsApp -->
-        <article class="svc svc--rev svc--dark reveal" id="svc-wa">
-          <div class="svc__media">
-            <div class="gallery" data-gallery>
-              <img class="gallery__main" src="/img/ia-whatsapp-trabaja.webp" srcset="/img/ia-whatsapp-trabaja-sm.webp 760w, /img/ia-whatsapp-trabaja.webp 1400w" sizes="(max-width: 980px) 92vw, 52vw" width="1400" height="788" alt="Tu WhatsApp también trabaja: asistente virtual que responde consultas y orienta a tus clientes" loading="lazy" decoding="async">
-              <div class="gallery__thumbs">
-                <button type="button" class="is-active" data-src="/img/ia-whatsapp-trabaja.webp" data-sm="/img/ia-whatsapp-trabaja-sm.webp" data-alt="Tu WhatsApp también trabaja: asistente virtual que responde consultas y orienta a tus clientes" aria-label="Ver imagen 1"><img src="/img/ia-whatsapp-trabaja-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/ia-whatsapp-reservas.webp" data-sm="/img/ia-whatsapp-reservas-sm.webp" data-alt="WhatsApp que agenda: el asistente consulta disponibilidad y registra la cita de un salón de belleza" aria-label="Ver imagen 2"><img src="/img/ia-whatsapp-reservas-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-                <button type="button" data-src="/img/whatsapp-reserva-cliente.webp" data-sm="/img/whatsapp-reserva-cliente-sm.webp" data-alt="Dueño de una cafetería mostrando en su celular una reserva confirmada automáticamente por WhatsApp" aria-label="Ver imagen 3"><img src="/img/whatsapp-reserva-cliente-sm.webp" alt="" width="760" height="507" loading="lazy"></button>
-                <button type="button" data-src="/img/ia-atencion-humana.webp" data-sm="/img/ia-atencion-humana-sm.webp" data-alt="Atención ágil y trato humano: el asistente responde y sabe cuándo derivar a una persona del equipo" aria-label="Ver imagen 4"><img src="/img/ia-atencion-humana-sm.webp" alt="" width="760" height="428" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <div class="svc__body">
-            <p class="svc__n">04 · WhatsApp automatizado</p>
-            <h3>Tu WhatsApp atiende, agenda y vende por ti.</h3>
-            <p class="svc__lead">Automatizamos tu WhatsApp para que atienda a tus clientes, ofrezca tus servicios cada vez que te escriben, agende citas y deje toda la atención ordenada.</p>
-            <ul class="checks checks--2">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Responde al instante:</b> horarios, precios, ubicación y requisitos con tu información.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Ofrece tus servicios:</b> envía tu catálogo, carta o promociones en cada conversación.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Agenda citas:</b> consulta disponibilidad y confirma la reserva.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Recordatorios:</b> avisa al cliente antes de su cita para que no falte.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Atención ordenada:</b> cada cliente queda registrado con sus datos y su estado.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Deriva a una persona</b> cuando la conversación lo necesita.</span></li>
-            </ul>
-            <details class="more">
-              <summary>¿Puedo seguir usando mi número?</summary>
-              <p>Sí. Configuramos la automatización sobre el número de tu negocio y defines qué responde el asistente y en qué casos te pasa la conversación a ti o a tu equipo. También podemos crear accesos con QR o NFC en tu local para que el cliente abra el chat en un toque.</p>
-            </details>
-            <blockquote class="example"><span>Ejemplo</span>Un cliente escribe a las 10 p.m. preguntando por un servicio. El asistente le explica, le envía precios, agenda su cita para el viernes y tú la ves ordenada en tu agenda al día siguiente.</blockquote>
-            <p class="deliver"><b>Qué recibes:</b> WhatsApp automatizado con la información de tu negocio, agenda conectada, pruebas y capacitación para supervisarlo.</p>
-            <div class="svc__ctas">
-              <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero automatizar el WhatsApp de mi negocio para atender clientes y agendar citas."><svg aria-hidden="true"><use href="#i-wa"/></svg>Automatizar mi WhatsApp</a>
-              <a class="btn btn--line btn--line-light" href="#contacto" data-service="WhatsApp automatizado (atención y citas)">Usar el formulario</a>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -623,15 +352,9 @@
       <div class="analytics__glow" aria-hidden="true"></div>
       <div class="wrap analytics__in">
         <div class="analytics__copy reveal">
-          <p class="eyebrow eyebrow--light"><span class="dot"></span>Business analytics</p>
+          <p class="eyebrow eyebrow--light"><span class="dot"></span>Demo en vivo · tócala</p>
           <h2>Sabe dónde entra y dónde sale cada sol de tu negocio.</h2>
-          <p>Todo lo que registras en tu aplicación se convierte en paneles fáciles de leer. Decides con datos, no con intuición.</p>
-          <ul class="contact__list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ingresos por producto, servicio o canal.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Egresos por proveedor y categoría.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Utilidad real de cada mes.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Proyecciones para planificar compras y metas.</li>
-          </ul>
+          <p>Así se ven los números de tu negocio en los sistemas que construimos: ingresos, egresos, utilidad y proyecciones. Cambia de pestaña y compruébalo.</p>
           <a class="btn btn--wa btn--lg" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero ver los números de mi negocio en un panel así (ingresos, egresos y proyecciones)."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ver mis números así</a>
         </div>
 
@@ -675,12 +398,12 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="eyebrow">Proyectos reales</p>
-          <h2>Webs que ya están trabajando para negocios de verdad.</h2>
-          <p>Capturas reales de sitios que construimos. Entra, navégalos desde tu celular y fíjate cómo cada botón lleva directo a WhatsApp.</p>
+          <h2>Trabajos reales, funcionando hoy.</h2>
+          <p>Ábrelos desde tu celular: cada botón lleva directo a WhatsApp.</p>
         </div>
 
         <div class="projects__grid">
-          <article class="project project--wide reveal">
+          <article class="project reveal">
             <a class="project__shot" href="https://yoorbelle-tienda.brevant.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la tienda online de Yoorbelle Perú en una pestaña nueva">
               <span class="browser"><i></i><i></i><i></i><em>yoorbelle-tienda.brevant.workers.dev</em></span>
               <img src="/img/proyecto-yoorbelle.webp" width="1200" height="750" alt="Página de inicio de la tienda online de Yoorbelle Perú, aretes afroperuanos pintados a mano" loading="lazy" decoding="async">
@@ -689,10 +412,9 @@
             <div class="project__body">
               <p class="project__sector">Artesanía · Moda y souvenirs</p>
               <h3>Yoorbelle Perú</h3>
-              <p>Tienda online de aretes y souvenirs afroperuanos pintados a mano: catálogo de más de 70 productos, carrito con cantidades y total, y el pedido completo llega armado por WhatsApp.</p>
-              <p>Incluye un panel de administración para que la marca suba fotos, cambie precios y actualice banners sin depender de nadie.</p>
-              <ul class="tags"><li>Tienda online</li><li>Carrito → WhatsApp</li><li>Panel administrador</li><li>Supabase</li><li>Cloudflare</li></ul>
-              <a class="link" href="https://yoorbelle-tienda.brevant.workers.dev/" target="_blank" rel="noopener noreferrer">Ver tienda en vivo<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <p>Tienda con más de 70 productos, carrito y pedido completo por WhatsApp, más panel para que la marca edite fotos y precios.</p>
+              <ul class="tags"><li>Tienda Digital Pro</li><li>Panel administrador</li></ul>
+              <a class="link" href="https://yoorbelle-tienda.brevant.workers.dev/" target="_blank" rel="noopener noreferrer">Ver en vivo<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
           </article>
 
@@ -705,8 +427,8 @@
             <div class="project__body">
               <p class="project__sector">Deporte · Clases de tenis</p>
               <h3>Match Point Pisco</h3>
-              <p>Web para las clases del entrenador Erik Mayea: tipos de clase, qué incluye cada sesión, galería y reservas directas por WhatsApp.</p>
-              <ul class="tags"><li>Landing page</li><li>Reservas por WhatsApp</li><li>Cloudflare</li></ul>
+              <p>Web de clases de tenis con tipos de clase, galería y reservas directas por WhatsApp.</p>
+              <ul class="tags"><li>Emprendedor Digital</li><li>Reservas</li></ul>
               <a class="link" href="https://matchpoint-pisco.brevant.workers.dev/" target="_blank" rel="noopener noreferrer">Ver sitio en vivo<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
           </article>
@@ -720,47 +442,39 @@
             <div class="project__body">
               <p class="project__sector">Industria · Metalmecánica</p>
               <h3>QH SERVIS S.A.C.</h3>
-              <p>Web corporativa de ingeniería metalmecánica: estructuras, techado de canchas, proyectos ejecutados y cotización por WhatsApp.</p>
-              <ul class="tags"><li>Web corporativa</li><li>Portafolio</li><li>Cotización por WhatsApp</li></ul>
+              <p>Web corporativa metalmecánica con portafolio de obras y cotización por WhatsApp.</p>
+              <ul class="tags"><li>Web corporativa</li><li>Portafolio</li></ul>
               <a class="link" href="https://qh-servis-web.brevant.workers.dev/" target="_blank" rel="noopener noreferrer">Ver sitio en vivo<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
           </article>
         </div>
 
-        <div class="next-project reveal">
-          <div>
-            <h3>¿El siguiente proyecto es el tuyo?</h3>
-            <p>Cuéntanos cómo trabaja hoy tu negocio y te decimos qué te conviene: app, web, automatización o WhatsApp.</p>
-          </div>
-          <a class="btn btn--wa btn--lg" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Vi sus proyectos y quiero algo así para mi negocio."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero algo así</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONSULTORÍA / PROCESO ============ -->
-    <section class="process section" id="consultoria">
-      <div class="wrap process__in">
-        <div class="process__media reveal">
-          <img src="/img/equipo-brevant.webp" srcset="/img/equipo-brevant-sm.webp 760w, /img/equipo-brevant.webp 1400w" sizes="(max-width: 980px) 92vw, 44vw" width="1400" height="933" alt="Imagen referencial del equipo de Brevant Consulting en su oficina" loading="lazy" decoding="async">
-          <figure class="process__quote">
-            <svg aria-hidden="true"><use href="#i-shield"/></svg>
-            <figcaption><b>Sin soluciones infladas.</b> Te proponemos lo que tu negocio necesita hoy, del tamaño de tu presupuesto.</figcaption>
-          </figure>
+    <!-- ============ CÓMO TRABAJAMOS ============ -->
+    <section class="how section" id="como-trabajamos">
+      <div class="wrap">
+        <div class="sec-head sec-head--center reveal">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>De la idea a tu negocio funcionando, en 4 pasos.</h2>
         </div>
-        <div class="process__copy">
-          <div class="sec-head reveal">
-            <p class="eyebrow">Consultoría</p>
-            <h2>Todo empieza con una consultoría.</h2>
-            <p>Antes de construir, entendemos cómo trabajas. Así cada sol que inviertes resuelve un problema real.</p>
-          </div>
-          <ol class="timeline">
-            <li class="reveal"><span>01</span><div><h3>Conversamos</h3><p>Nos cuentas cómo registras hoy tu negocio (papel, Excel, WhatsApp) y qué te quita más tiempo.</p></div></li>
-            <li class="reveal"><span>02</span><div><h3>Diagnóstico y propuesta</h3><p>Te mostramos qué ordenar y automatizar primero, con alcance y presupuesto claros.</p></div></li>
-            <li class="reveal"><span>03</span><div><h3>Diseño y desarrollo</h3><p>Construimos tu app, web o automatización por entregables que puedes revisar y probar.</p></div></li>
-            <li class="reveal"><span>04</span><div><h3>Pasamos tu información</h3><p>Migramos lo que tienes en papel o Excel y capacitamos a tu equipo para usarlo desde el primer día.</p></div></li>
-            <li class="reveal"><span>05</span><div><h3>Acompañamiento</h3><p>Seguimos contigo en los primeros pasos y mejoramos según el uso real.</p></div></li>
-          </ol>
-          <a class="btn btn--wa reveal" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Quiero agendar una consultoría para mi negocio."><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar mi consultoría</a>
+        <ol class="steps reveal">
+          <li><span>1</span><b>Conversamos</b><p>Nos cuentas cómo trabajas hoy y te recomendamos el plan justo.</p></li>
+          <li><span>2</span><b>Propuesta y adelanto</b><p>Cotización clara. Empezamos con el 50% de adelanto.</p></li>
+          <li><span>3</span><b>Diseño y desarrollo</b><p>Construimos y lo revisas antes de publicar.</p></li>
+          <li><span>4</span><b>Entrega y capacitación</b><p>Te enseñamos a usarlo por Meet y tienes 5 días de ajustes.</p></li>
+        </ol>
+        <ul class="terms terms--how reveal" aria-label="Condiciones comerciales">
+          <li><svg aria-hidden="true"><use href="#i-receipt"/></svg><div><b>50% adelanto, 50% contra entrega</b><span>Pagas el saldo cuando recibes tu proyecto.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-globe"/></svg><div><b>2 reuniones incluidas</b><span>Por Google Meet o Zoom, de hasta 45 minutos.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>5 días para ajustes</b><span>Ajustes menores sin costo después de la entrega.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Sin mensualidades obligatorias</b><span>Dominio y alojamiento se cotizan aparte si los necesitas.</span></div></li>
+        </ul>
+        <div class="stack reveal" aria-label="Tecnología con la que trabajamos">
+          <p>Construido con tecnología de nivel empresarial</p>
+          <ul><li>Cloudflare</li><li>Supabase</li><li>WhatsApp</li><li>Google Workspace</li><li>n8n</li><li>Inteligencia artificial</li></ul>
         </div>
       </div>
     </section>
@@ -770,31 +484,11 @@
       <div class="wrap faq__in">
         <div class="sec-head reveal">
           <p class="eyebrow">Preguntas frecuentes</p>
-          <h2>Lo esencial antes de empezar.</h2>
+          <h2>Lo esencial, en corto.</h2>
           <p>¿Tu pregunta no está aquí? Escríbenos y te respondemos directamente.</p>
           <a class="btn btn--wa" href="https://wa.me/51933431802" target="_blank" rel="noopener noreferrer" data-wa="Hola Brevant 👋 Tengo una consulta:"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hacer mi pregunta</a>
         </div>
         <div class="faq__list reveal">
-          <details open>
-            <summary>Mi negocio es pequeño, ¿igual me sirve una aplicación?</summary>
-            <p>Sí. La aplicación se diseña al tamaño de tu negocio: puede empezar solo con el registro de ventas y crecer después con inventario, analítica o automatizaciones.</p>
-          </details>
-          <details>
-            <summary>¿Qué pasa con lo que ya tengo en papel o en Excel?</summary>
-            <p>Lo ordenamos y lo cargamos a tu aplicación para que no empieces de cero: productos, clientes, saldos y el historial que tengas disponible.</p>
-          </details>
-          <details>
-            <summary>¿Necesito saber de tecnología para usarla?</summary>
-            <p>No. Diseñamos pantallas simples, pensadas para usarse desde el celular, y capacitamos a tu equipo hasta que la usen con confianza.</p>
-          </details>
-          <details>
-            <summary>¿Pueden automatizar mis cotizaciones y mi facturación?</summary>
-            <p>Sí. Generamos cotizaciones automáticas con tu marca y conectamos tus ventas con tu sistema o proveedor de facturación electrónica para que no digites la misma información dos veces.</p>
-          </details>
-          <details>
-            <summary>¿El WhatsApp automatizado reemplaza a mi personal?</summary>
-            <p>No. Atiende lo frecuente con la información que tú apruebas, agenda citas y ordena las conversaciones. Cuando un cliente necesita a una persona, te pasa la conversación.</p>
-          </details>
           <details>
             <summary>¿Cuánto cuesta?</summary>
             <p>Nuestros paquetes van desde S/ 349 (Emprendedor Digital) hasta Business 360 desde S/ 1,499. La consultoría 1 a 1 cuesta S/ 100. Revisa la sección <a href="#planes">Planes y precios</a> o escríbenos y te recomendamos el que encaja con tu negocio.</p>
@@ -812,8 +506,8 @@
             <p>No, no cobramos mensualidades obligatorias. Si tu proyecto necesita dominio propio, alojamiento, licencias o servicios externos, te los cotizamos por separado. Además, incluimos hasta 2 reuniones por Google Meet o Zoom para la implementación y la capacitación.</p>
           </details>
           <details>
-            <summary>¿Qué pasa con los datos que envío en el formulario?</summary>
-            <p>Esta web no guarda tus datos. El formulario arma un mensaje que tú mismo envías desde tu WhatsApp a Brevant Consulting. No incluyas contraseñas ni información sensible.</p>
+            <summary>¿Necesito saber de tecnología para usarla?</summary>
+            <p>No. Diseñamos pantallas simples, pensadas para usarse desde el celular, y capacitamos a tu equipo hasta que la usen con confianza.</p>
           </details>
         </div>
       </div>
@@ -913,10 +607,10 @@
         <h4>Servicios</h4>
         <ul>
           <li><a href="#planes">Planes y precios</a></li>
-          <li><a href="#svc-apps">Apps y business analytics</a></li>
-          <li><a href="#svc-web">Páginas web profesionales</a></li>
-          <li><a href="#svc-auto">Automatización de procesos</a></li>
-          <li><a href="#svc-wa">WhatsApp automatizado</a></li>
+          <li><a href="#plan-emprendedor-digital">Páginas web</a></li>
+          <li><a href="#plan-tienda-digital-pro">Tiendas online</a></li>
+          <li><a href="#plan-negocio-smart">Sistemas de gestión</a></li>
+          <li><a href="#plan-automatizacion">Automatización</a></li>
         </ul>
       </div>
       <div>
