@@ -2,7 +2,7 @@
  * Brevant Consulting — CRM: clientes, proyectos, tareas, comentarios y archivos adjuntos.
  * Todas las rutas son privadas (la sesión y el anti-CSRF se validan antes en index.js).
  */
-import { SEC_HEADERS, json, err, nowIso, uuid, clean, audit, SERVICE_SLUGS } from './util.js';
+import { SEC_HEADERS, json, err, nowIso, uuid, clean, audit, validSlug, hoyLima } from './util.js';
 
 const USUARIO = 'Jhanio';
 export const ESTADOS_CLIENTE = ['nuevo', 'negociacion', 'cotizado', 'vendido', 'en_desarrollo', 'en_validacion', 'entregado', 'mantenimiento', 'cancelado'];
@@ -65,17 +65,18 @@ function clientFields(b, partial) {
   if (has('rubro')) o.rubro = clean(b.rubro, 80) || null;
   if (has('direccion')) o.direccion = clean(b.direccion, 200) || null;
   if (has('primer_contacto')) o.primer_contacto = fecha(b.primer_contacto);
-  if (has('servicio_interes')) o.servicio_interes = SERVICE_SLUGS.includes(b.servicio_interes) ? b.servicio_interes : null;
+  if (has('servicio_interes')) o.servicio_interes = validSlug(b.servicio_interes) ? b.servicio_interes : null;
   if (has('estado')) o.estado = opt(ESTADOS_CLIENTE, b.estado, 'nuevo');
   if (has('proximo_seguimiento')) o.proximo_seguimiento = fecha(b.proximo_seguimiento);
   if (has('notas')) o.notas = clean(b.notas, 2000) || null;
+  if ('consentimiento' in b) { o.consentimiento = b.consentimiento ? 1 : 0; o.consentimiento_fecha = b.consentimiento ? hoyLima() : null; }
   return o;
 }
 
 function projectFields(b, partial) {
   const o = {};
   const has = (k) => !partial || k in b;
-  if (has('servicio')) o.servicio = SERVICE_SLUGS.includes(b.servicio) ? b.servicio : null;
+  if (has('servicio')) o.servicio = validSlug(b.servicio) ? b.servicio : null;
   if (has('nombre')) { o.nombre = clean(b.nombre, 120); if (!o.nombre) throw new VErr('Escribe el nombre del proyecto'); }
   if (has('estado')) o.estado = opt(ESTADOS_PROYECTO, b.estado, 'en_desarrollo');
   for (const k of ['cotizado', 'contratado', 'adelanto', 'pagado']) if (has(k)) o[k + '_cents'] = cents(b[k]);
@@ -105,10 +106,6 @@ function upd(table, id, o, env) {
     .bind(...keys.map((k) => o[k]), nowIso(), id);
 }
 
-/* Fecha de hoy en Lima (YYYY-MM-DD) */
-function hoyLima() {
-  return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
-}
 
 function withProgress(p, tasks) {
   const t = tasks.filter((x) => x.project_id === p.id);
@@ -265,6 +262,11 @@ export async function crmRoutes(req, env, path, method) {
         env.DB.prepare(`DELETE FROM projects WHERE client_id IN (${ph})`).bind(...ids),
         env.DB.prepare(`DELETE FROM comments WHERE client_id IN (${ph})`).bind(...ids),
         env.DB.prepare(`DELETE FROM files WHERE client_id IN (${ph})`).bind(...ids),
+        env.DB.prepare(`DELETE FROM quote_items WHERE quote_id IN (SELECT id FROM quotes WHERE client_id IN (${ph}))`).bind(...ids),
+        env.DB.prepare(`DELETE FROM quotes WHERE client_id IN (${ph})`).bind(...ids),
+        env.DB.prepare(`DELETE FROM payments WHERE client_id IN (${ph})`).bind(...ids),
+        env.DB.prepare(`DELETE FROM events WHERE client_id IN (${ph})`).bind(...ids),
+        env.DB.prepare(`DELETE FROM communications WHERE client_id IN (${ph})`).bind(...ids),
         env.DB.prepare(`DELETE FROM clients WHERE deleted_at IS NOT NULL AND id IN (${ph})`).bind(...ids),
       ]);
       for (const f of fl.results) await env.MEDIA.delete('file:' + f.id);
@@ -318,6 +320,7 @@ export async function crmRoutes(req, env, path, method) {
         stmts.push(env.DB.prepare('UPDATE projects SET deleted_at = ?, updated_at = ? WHERE id = ?').bind(b.deleted ? nowIso() : null, nowIso(), p.id));
       }
       const f = projectFields(b, true);
+      if (f.estado === 'entregado' && !p.entregado_at) f.entregado_at = hoyLima();
       if (Object.keys(f).length) stmts.push(upd('projects', p.id, f, env));
       if (f.estado && f.estado !== p.estado) stmts.push(env.DB.prepare('UPDATE clients SET estado = ?, updated_at = ? WHERE id = ?').bind(f.estado, nowIso(), p.client_id));
       if (stmts.length) await env.DB.batch(stmts);

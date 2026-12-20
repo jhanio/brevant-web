@@ -6,9 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Panel · Brevant Consulting</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/admin/admin.css?v=2">
-  <script src="/admin/admin.js?v=4" defer></script>
-  <script src="/admin/crm.js?v=1" defer></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=4">
+  <script src="/admin/admin.js?v=5" defer></script>
+  <script src="/admin/crm.js?v=2" defer></script>
+  <script src="/admin/ventas.js?v=1" defer></script>
+  <script src="/admin/catalogo.js?v=2" defer></script>
+  <script src="/admin/mkt.js?v=1" defer></script>
+  <script src="/admin/analitica.js?v=1" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -44,16 +48,21 @@
     <div class="layout">
       <nav class="side" aria-label="Módulos">
         <button type="button" class="side__item is-on" data-view="home">Inicio</button>
+        <p class="side__label">Comercial</p>
         <button type="button" class="side__item" data-view="clientes">Clientes (CRM)</button>
+        <button type="button" class="side__item" data-view="cotizaciones">Cotizaciones</button>
+        <button type="button" class="side__item" data-view="ventas">Ventas y pagos</button>
+        <button type="button" class="side__item" data-view="marketing">Marketing</button>
+        <p class="side__label">Operación</p>
         <button type="button" class="side__item" data-view="proyectos">Proyectos y tareas</button>
+        <button type="button" class="side__item" data-view="calendario">Calendario</button>
+        <button type="button" class="side__item" data-view="analitica">Analítica</button>
+        <p class="side__label">Web</p>
+        <button type="button" class="side__item" data-view="servicios">Servicios</button>
         <button type="button" class="side__item" data-view="carrusel">Carrusel</button>
+        <p class="side__label">Sistema</p>
         <button type="button" class="side__item" data-view="bitacora">Bitácora</button>
-        <p class="side__label">En construcción · fase 3</p>
-        <span class="side__soon">Cotizaciones y ventas</span>
-        <span class="side__soon">Servicios</span>
-        <span class="side__soon">Marketing</span>
-        <span class="side__soon">Calendario</span>
-        <span class="side__soon">Analítica</span>
+        <button type="button" class="side__item" data-view="config">Configuración</button>
       </nav>
 
       <main class="main">
@@ -180,6 +189,153 @@
           </div>
         </section>
 
+
+        <!-- Cotizaciones -->
+        <section class="view" id="view-cotizaciones" hidden>
+          <div class="view__head">
+            <div><h1>Cotizaciones</h1><p class="lead">Crea propuestas, descárgalas en PDF y conviértelas en venta cuando el cliente acepte.</p></div>
+            <div class="view__actions"><button class="btn btn--primary" type="button" data-new-quote>+ Nueva cotización</button></div>
+          </div>
+          <div class="filters">
+            <input type="search" id="qSearch" placeholder="Buscar por número o cliente…" aria-label="Buscar cotizaciones">
+            <div class="tabs" id="qTabs"></div>
+          </div>
+          <div class="table" id="qTable"></div>
+          <p class="empty" id="qEmpty" hidden>No hay cotizaciones aquí.</p>
+        </section>
+
+        <!-- Ventas y pagos -->
+        <section class="view" id="view-ventas" hidden>
+          <div class="view__head">
+            <div><h1>Ventas y pagos</h1><p class="lead">Cobros, deudas pendientes, gastos por proyecto y rentabilidad por servicio.</p></div>
+            <div class="view__actions">
+              <button class="btn btn--line" type="button" data-new-expense>+ Registrar gasto</button>
+              <button class="btn btn--primary" type="button" data-new-payment>+ Registrar pago</button>
+            </div>
+          </div>
+          <div class="kpis" id="sKpis"></div>
+          <div class="tabs" id="sTabs">
+            <button type="button" class="tab is-on" data-st="deudas">Por cobrar</button>
+            <button type="button" class="tab" data-st="pagos">Pagos recibidos</button>
+            <button type="button" class="tab" data-st="gastos">Gastos</button>
+            <button type="button" class="tab" data-st="rent">Rentabilidad por servicio</button>
+          </div>
+          <div id="sBody"></div>
+        </section>
+
+        <!-- Marketing -->
+        <section class="view" id="view-marketing" hidden>
+          <div class="view__head">
+            <div><h1>Marketing y fidelización</h1><p class="lead">Segmenta clientes, prepara mensajes de WhatsApp personalizados y detecta oportunidades de venta.</p></div>
+          </div>
+          <div class="tabs" id="mTabs">
+            <button type="button" class="tab is-on" data-mt="campana">Enviar mensajes</button>
+            <button type="button" class="tab" data-mt="oport">Oportunidades</button>
+            <button type="button" class="tab" data-mt="plantillas">Plantillas</button>
+            <button type="button" class="tab" data-mt="historial">Historial</button>
+          </div>
+          <div id="mBody"></div>
+        </section>
+
+        <!-- Calendario -->
+        <section class="view" id="view-calendario" hidden>
+          <div class="view__head">
+            <div><h1>Calendario</h1><p class="lead">Reuniones, entregas, vencimientos, renovaciones, tareas, seguimientos y cobros en un solo lugar.</p></div>
+            <div class="view__actions"><button class="btn btn--primary" type="button" data-new-event>+ Nuevo evento</button></div>
+          </div>
+          <div class="calbar">
+            <button class="icon-btn" type="button" id="calPrev" aria-label="Mes anterior">‹</button>
+            <h2 id="calTitle"></h2>
+            <button class="icon-btn" type="button" id="calNext" aria-label="Mes siguiente">›</button>
+            <button class="mini" type="button" id="calToday">Hoy</button>
+            <div class="callegend" id="calLegend"></div>
+          </div>
+          <div class="cal" id="calGrid"></div>
+          <section class="panel calday" id="calDay"></section>
+        </section>
+
+        <!-- Analítica -->
+        <section class="view" id="view-analitica" hidden>
+          <div class="view__head">
+            <div><h1>Analítica</h1><p class="lead">Ingresos, gastos, rentabilidad y cómo vas comparado con el periodo anterior.</p></div>
+            <div class="view__actions no-print">
+              <button class="btn btn--line" type="button" id="aCsv">Exportar Excel (CSV)</button>
+              <button class="btn btn--line" type="button" id="aPdf">Exportar PDF</button>
+            </div>
+          </div>
+          <div class="filters no-print">
+            <select id="aRange" aria-label="Periodo">
+              <option value="mes">Este mes</option><option value="mes_ant">Mes anterior</option><option value="trim">Últimos 3 meses</option>
+              <option value="anio">Este año</option><option value="12m">Últimos 12 meses</option><option value="custom">Personalizado…</option>
+            </select>
+            <input type="date" id="aFrom" aria-label="Desde" hidden><input type="date" id="aTo" aria-label="Hasta" hidden>
+            <select id="aGroup" aria-label="Agrupar por"><option value="day">Por día</option><option value="week">Por semana</option><option value="month" selected>Por mes</option><option value="year">Por año</option></select>
+          </div>
+          <p class="note" id="aPeriod"></p>
+          <div class="kpis kpis--6" id="aKpis"></div>
+          <div class="cgrid">
+            <section class="panel"><h2>Ingresos y gastos</h2><div id="aChart" class="chart"></div></section>
+            <section class="panel"><h2>Servicios más vendidos</h2><div id="aServ" class="chart"></div></section>
+          </div>
+          <div class="cgrid">
+            <section class="panel"><h2>Operación</h2><div id="aOps"></div></section>
+            <section class="panel"><h2>Próximas renovaciones (60 días)</h2><ul class="mini-list" id="aRenov"></ul></section>
+          </div>
+        </section>
+
+        <!-- Servicios -->
+        <section class="view" id="view-servicios" hidden>
+          <div class="view__head">
+            <div><h1>Servicios</h1><p class="lead">Lo que edites aquí se muestra en la sección «Planes y precios» de tu web.</p></div>
+            <div class="view__actions">
+              <a class="btn btn--line" href="/#planes" target="_blank" rel="noopener">Ver en la web</a>
+              <button class="btn btn--primary" type="button" data-new-service>+ Nuevo servicio</button>
+            </div>
+          </div>
+          <div class="tabs" id="svTabs">
+            <button type="button" class="tab is-on" data-trash="0">Catálogo</button>
+            <button type="button" class="tab" data-trash="1">Papelera</button>
+          </div>
+          <div class="bulk" id="svBulk" hidden><span id="svBulkCount"></span><div class="bulk__btns" id="svBulkBtns"></div></div>
+          <div id="svList"></div>
+        </section>
+
+        <!-- Configuración -->
+        <section class="view" id="view-config" hidden>
+          <h1>Configuración</h1>
+          <p class="lead">Datos que aparecen en tus cotizaciones y opciones de seguridad.</p>
+          <form class="panel cfg" id="cfgForm">
+            <h2>Datos de la empresa</h2>
+            <div class="grid2">
+              <div class="fld"><label for="cfgNombre">Nombre comercial</label><input id="cfgNombre" name="empresa_nombre" maxlength="120"></div>
+              <div class="fld"><label for="cfgRuc">RUC</label><input id="cfgRuc" name="empresa_ruc" inputmode="numeric" maxlength="11" placeholder="Se muestra en la cotización si lo llenas"></div>
+            </div>
+            <div class="grid3">
+              <div class="fld"><label for="cfgTel">Teléfono / WhatsApp</label><input id="cfgTel" name="empresa_telefono" maxlength="40"></div>
+              <div class="fld"><label for="cfgMail">Correo</label><input id="cfgMail" name="empresa_email" type="email" maxlength="120"></div>
+              <div class="fld"><label for="cfgCity">Ciudad</label><input id="cfgCity" name="empresa_ciudad" maxlength="80"></div>
+            </div>
+            <div class="grid2">
+              <div class="fld"><label for="cfgWeb">Página web</label><input id="cfgWeb" name="empresa_web" maxlength="120"></div>
+              <div class="fld"><label for="cfgVal">Validez de las cotizaciones (días)</label><input id="cfgVal" name="validez_dias" type="number" min="1" max="180"></div>
+            </div>
+            <div class="fld"><label for="cfgPago">Medios de pago (aparecen en la cotización)</label><textarea id="cfgPago" name="cuentas_pago" rows="3"></textarea></div>
+            <div class="fld"><label for="cfgCond">Condiciones comerciales por defecto</label><textarea id="cfgCond" name="condiciones" rows="7"></textarea></div>
+            <p class="msg" id="cfgMsg" role="status"></p>
+            <div><button class="btn btn--primary" type="submit">Guardar</button></div>
+          </form>
+          <section class="panel cfg">
+            <h2>Seguridad y copias</h2>
+            <ul class="cfg__list">
+              <li><b>Usuario:</b> Jhanio (administrador único, acceso total).</li>
+              <li><b>Contraseña:</b> se cambia en Cloudflare → Workers &amp; Pages → brevant-consulting → Settings → Variables and Secrets → <code>ADMIN_PASSWORD</code>. Al cambiarla se cierran todas las sesiones.</li>
+              <li><b>Protecciones activas:</b> bloqueo de 15 minutos tras 5 intentos fallidos, sesión de 8 horas, confirmación antes de eliminar, papelera recuperable y bitácora de actividades.</li>
+              <li><b>Copias automáticas:</b> la base de datos guarda su historial de los últimos 30 días en Cloudflare (Time Travel) y se puede restaurar a cualquier minuto.</li>
+            </ul>
+            <a class="btn btn--line" href="/api/admin/backup" download>Descargar copia de seguridad (JSON)</a>
+          </section>
+        </section>
+
         <!-- Bitácora -->
         <section class="view" id="view-bitacora" hidden>
           <h1>Bitácora</h1>
@@ -218,6 +374,7 @@
         <div class="fld"><label for="cfSeg">Próximo seguimiento</label><input id="cfSeg" name="proximo_seguimiento" type="date"></div>
       </div>
       <div class="fld"><label for="cfNotas">Notas</label><textarea id="cfNotas" name="notas" rows="3" maxlength="2000"></textarea></div>
+      <label class="check"><input type="checkbox" name="consentimiento"> El cliente acepta recibir promociones y novedades por WhatsApp</label>
       <p class="msg" id="clientMsg" role="alert"></p>
       <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar cliente</button></div>
     </form>
@@ -242,6 +399,7 @@
         <div class="fld"><label for="pfPag">Total pagado (S/)</label><input id="pfPag" name="pagado" inputmode="decimal"></div>
       </div>
       <p class="saldo" id="pfSaldo"></p>
+      <p class="hint">Si registras los pagos en «Ventas y pagos», el adelanto y el total pagado se calculan solos.</p>
       <div class="grid3">
         <div class="fld"><label for="pfIni">Fecha de inicio</label><input id="pfIni" name="fecha_inicio" type="date"></div>
         <div class="fld"><label for="pfEnt">Fecha de entrega</label><input id="pfEnt" name="fecha_entrega" type="date"></div>
@@ -250,6 +408,174 @@
       <label class="check" id="pfPlantillaRow"><input type="checkbox" id="pfPlantilla" checked> Crear la lista de tareas sugerida para este servicio</label>
       <p class="msg" id="projectMsg" role="alert"></p>
       <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar proyecto</button></div>
+    </form>
+  </dialog>
+
+
+  <!-- ============ COTIZACIÓN ============ -->
+  <dialog class="dlg dlg--wide" id="quoteDlg" aria-labelledby="quoteDlgTitle">
+    <form class="dlg__box" id="quoteForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="quoteDlgTitle">Nueva cotización</h2><span class="badge" id="quoteNum"></span><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="grid4">
+        <div class="fld fld--span2"><label for="qfClient">Cliente *</label><select id="qfClient" required></select></div>
+        <div class="fld"><label for="qfFecha">Fecha</label><input id="qfFecha" type="date"></div>
+        <div class="fld"><label for="qfVal">Validez (días)</label><input id="qfVal" type="number" min="1" max="180"></div>
+      </div>
+      <div class="qitems">
+        <div class="qitem qitem--head"><span>Servicio</span><span>Descripción</span><span>Cant.</span><span>Precio unit. (S/)</span><span>Importe</span><span></span></div>
+        <div id="qfItems"></div>
+        <button class="link" type="button" id="qfAdd">+ Agregar ítem</button>
+      </div>
+      <div class="qtot">
+        <div class="fld"><label for="qfDescTipo">Descuento</label>
+          <div class="suffix"><select id="qfDescTipo"><option value="">Sin descuento</option><option value="porc">Porcentaje (%)</option><option value="monto">Monto (S/)</option></select><input id="qfDescVal" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <dl class="qtot__sum"><dt>Subtotal</dt><dd id="qfSub">S/ 0.00</dd><dt>Descuento</dt><dd id="qfDesc">− S/ 0.00</dd><dt>Total</dt><dd id="qfTotal">S/ 0.00</dd></dl>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="qfNotas">Notas para el cliente</label><textarea id="qfNotas" rows="4" maxlength="1500" placeholder="Ej.: Incluye 2 reuniones de capacitación por Google Meet."></textarea></div>
+        <div class="fld"><label for="qfCond">Condiciones comerciales</label><textarea id="qfCond" rows="4" maxlength="3000"></textarea></div>
+      </div>
+      <p class="msg" id="quoteMsg" role="alert"></p>
+      <div class="dlg__foot">
+        <select id="qfEstado" aria-label="Estado"><option value="borrador">Borrador</option><option value="enviada">Enviada</option><option value="aceptada">Aceptada</option><option value="rechazada">Rechazada</option></select>
+        <span class="spacer"></span>
+        <button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" type="submit">Guardar cotización</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ PAGO ============ -->
+  <dialog class="dlg" id="payDlg" aria-labelledby="payDlgTitle">
+    <form class="dlg__box" id="payForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="payDlgTitle">Registrar pago</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="grid2">
+        <div class="fld"><label for="pyClient">Cliente *</label><select id="pyClient" name="client_id" required></select></div>
+        <div class="fld"><label for="pyProject">Proyecto</label><select id="pyProject" name="project_id"></select></div>
+      </div>
+      <p class="saldo" id="pySaldo"></p>
+      <div class="grid3">
+        <div class="fld"><label for="pyMonto">Monto (S/) *</label><input id="pyMonto" name="monto" inputmode="decimal" required></div>
+        <div class="fld"><label for="pyFecha">Fecha</label><input id="pyFecha" name="fecha" type="date"></div>
+        <div class="fld"><label for="pyConcepto">Concepto</label><select id="pyConcepto" name="concepto"><option value="adelanto">Adelanto (50%)</option><option value="saldo">Saldo contra entrega</option><option value="pago">Pago</option><option value="mantenimiento">Mantenimiento</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="pyMetodo">Método de pago</label><select id="pyMetodo" name="metodo"><option value="yape">Yape</option><option value="plin">Plin</option><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="otro">Otro</option></select></div>
+        <div class="fld"><label for="pyFile">Comprobante (PDF o imagen)</label><input id="pyFile" name="comprobante" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+      </div>
+      <div class="fld"><label for="pyNota">Nota</label><input id="pyNota" name="nota" maxlength="300" placeholder="Ej.: N.° de operación 123456"></div>
+      <p class="msg" id="payMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Registrar pago</button></div>
+    </form>
+  </dialog>
+
+  <!-- ============ GASTO ============ -->
+  <dialog class="dlg" id="expDlg" aria-labelledby="expDlgTitle">
+    <form class="dlg__box" id="expForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="expDlgTitle">Registrar gasto</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="grid3">
+        <div class="fld"><label for="exMonto">Monto (S/) *</label><input id="exMonto" inputmode="decimal" required></div>
+        <div class="fld"><label for="exFecha">Fecha</label><input id="exFecha" type="date"></div>
+        <div class="fld"><label for="exCat">Categoría</label><select id="exCat"><option value="dominio">Dominio</option><option value="hosting">Alojamiento</option><option value="licencias">Licencias</option><option value="publicidad">Publicidad</option><option value="herramientas">Herramientas</option><option value="transporte">Transporte</option><option value="otros">Otros</option></select></div>
+      </div>
+      <div class="fld"><label for="exProject">Proyecto asociado</label><select id="exProject"></select></div>
+      <div class="fld"><label for="exDesc">Descripción</label><input id="exDesc" maxlength="300" placeholder="Ej.: Dominio .pe por 1 año"></div>
+      <p class="msg" id="expMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Registrar gasto</button></div>
+    </form>
+  </dialog>
+
+  <!-- ============ EVENTO ============ -->
+  <dialog class="dlg" id="evDlg" aria-labelledby="evDlgTitle">
+    <form class="dlg__box" id="evForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="evDlgTitle">Nuevo evento</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="fld"><label for="evTitulo">Título *</label><input id="evTitulo" maxlength="140" required placeholder="Ej.: Reunión de capacitación con Bodega Doña Mary"></div>
+      <div class="grid3">
+        <div class="fld"><label for="evTipo">Tipo</label><select id="evTipo"><option value="reunion">Reunión</option><option value="consultoria">Consultoría</option><option value="entrega">Entrega</option><option value="mantenimiento">Mantenimiento</option><option value="renovacion">Renovación de dominio/alojamiento</option><option value="cobro">Recordatorio de cobro</option><option value="seguimiento">Seguimiento comercial</option><option value="otro">Otro</option></select></div>
+        <div class="fld"><label for="evFecha">Fecha *</label><input id="evFecha" type="date" required></div>
+        <div class="fld"><label for="evHora">Hora</label><input id="evHora" type="time"></div>
+      </div>
+      <div class="fld"><label for="evClient">Cliente</label><select id="evClient"></select></div>
+      <div class="fld"><label for="evNota">Nota</label><textarea id="evNota" rows="2" maxlength="500"></textarea></div>
+      <p class="msg" id="evMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar evento</button></div>
+    </form>
+  </dialog>
+
+  <!-- ============ SERVICIO ============ -->
+  <dialog class="dlg dlg--wide" id="svDlg" aria-labelledby="svDlgTitle">
+    <form class="dlg__box" id="svForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="svDlgTitle">Servicio</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="svedit">
+        <div class="svedit__form">
+          <div class="grid2">
+            <div class="fld"><label for="svNombre">Nombre *</label><input id="svNombre" name="nombre" maxlength="80" required></div>
+            <div class="fld"><label for="svTipo">Tipo</label><select id="svTipo" name="tipo"><option value="paquete">Paquete (tarjeta grande)</option><option value="complementario">Servicio complementario (lista)</option></select></div>
+          </div>
+          <div class="grid3">
+            <div class="fld"><label for="svCat">Categoría</label><input id="svCat" name="categoria" maxlength="60" list="svCats"></div>
+            <div class="fld"><label for="svTag">Etiqueta de la tarjeta</label><input id="svTag" name="tag" maxlength="40" placeholder="Ej.: Vende online"></div>
+            <div class="fld"><label for="svPlazo">Plazo de entrega</label><input id="svPlazo" name="plazo" maxlength="80" placeholder="Ej.: 3 días hábiles"></div>
+          </div>
+          <datalist id="svCats"><option>Web</option><option>Sistemas</option><option>Asesoría</option><option>Automatización</option><option>Soporte</option><option>A medida</option></datalist>
+          <div class="fld"><label for="svLema">Frase corta</label><input id="svLema" name="lema" maxlength="140"></div>
+          <div class="fld"><label for="svDesc">Descripción</label><textarea id="svDesc" name="descripcion" rows="2" maxlength="600"></textarea></div>
+          <h3 class="h3">Precio y promoción</h3>
+          <div class="grid3">
+            <div class="fld"><label for="svPrecio">Precio regular (S/)</label><input id="svPrecio" name="precio" inputmode="decimal" placeholder="Vacío = previa cotización"></div>
+            <label class="check check--fld"><input type="checkbox" id="svDesde" name="desde"> Mostrar «Desde»</label>
+            <div class="fld"><label for="svPromoTipo">Promoción</label><select id="svPromoTipo" name="promo_tipo"><option value="">Sin promoción</option><option value="porc">Descuento %</option><option value="monto">Descuento en S/</option><option value="precio">Precio promocional</option></select></div>
+          </div>
+          <div class="grid3" id="svPromoRow">
+            <div class="fld"><label for="svPromoVal">Valor</label><input id="svPromoVal" name="promo_valor" inputmode="decimal"></div>
+            <div class="fld"><label for="svPromoIni">Desde</label><input id="svPromoIni" name="promo_inicio" type="date"></div>
+            <div class="fld"><label for="svPromoFin">Hasta</label><input id="svPromoFin" name="promo_fin" type="date"></div>
+          </div>
+          <h3 class="h3">Contenido (un punto por línea)</h3>
+          <div class="grid2">
+            <div class="fld"><label for="svBullets">Puntos de la tarjeta (máx. 4)</label><textarea id="svBullets" name="bullets" rows="4"></textarea></div>
+            <div class="fld"><label for="svIncluye">Qué incluye</label><textarea id="svIncluye" name="incluye" rows="4"></textarea></div>
+          </div>
+          <div class="grid2">
+            <div class="fld"><label for="svBenef">Beneficios</label><textarea id="svBenef" name="beneficios" rows="3"></textarea></div>
+            <div class="fld"><label for="svPara">Ideal para</label><textarea id="svPara" name="para" rows="3" maxlength="400"></textarea></div>
+          </div>
+          <div class="grid2">
+            <div class="fld"><label for="svSi">Alcance</label><textarea id="svSi" name="alcance_si" rows="3"></textarea></div>
+            <div class="fld"><label for="svNo">No incluye</label><textarea id="svNo" name="alcance_no" rows="3"></textarea></div>
+          </div>
+          <div class="fld"><label for="svWa">Mensaje de WhatsApp que te llegará</label><textarea id="svWa" name="wa_message" rows="2" maxlength="500"></textarea></div>
+          <div class="grid2">
+            <div class="fld"><label for="svExN">Ejemplo real (nombre)</label><input id="svExN" name="ejemplo_nombre" maxlength="80"></div>
+            <div class="fld"><label for="svExU">Ejemplo real (enlace)</label><input id="svExU" name="ejemplo_url" maxlength="300" placeholder="https://"></div>
+          </div>
+          <h3 class="h3">Visibilidad</h3>
+          <div class="grid3">
+            <label class="switch"><input type="checkbox" id="svActivo" name="activo"><span></span>Publicado en la web</label>
+            <label class="switch"><input type="checkbox" id="svDest" name="destacado"><span></span>Destacado</label>
+            <div class="fld"><label for="svIns">Texto del destacado</label><input id="svIns" name="insignia" maxlength="24" placeholder="Ej.: Más vendido"></div>
+          </div>
+          <div class="grid2">
+            <div class="fld"><label for="svEstilo">Estilo de la tarjeta</label><select id="svEstilo" name="estilo"><option value="normal">Claro</option><option value="oscuro">Oscuro (premium)</option></select></div>
+            <div class="fld" id="svImgsBox"><label>Imágenes del detalle</label><div class="svimgs" id="svImgs"></div>
+              <label class="btn btn--line btn--sm" for="svImgUp">Subir imágenes</label><input class="sr" id="svImgUp" type="file" accept="image/webp,image/jpeg,image/png" multiple></div>
+          </div>
+        </div>
+        <aside class="svedit__prev"><p class="note">Vista previa</p><div id="svPreview"></div></aside>
+      </div>
+      <p class="msg" id="svMsg" role="alert"></p>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--primary" type="submit">Guardar servicio</button></div>
+    </form>
+  </dialog>
+
+  <!-- ============ MENSAJE WHATSAPP ============ -->
+  <dialog class="dlg" id="msgDlg" aria-labelledby="msgDlgTitle">
+    <form class="dlg__box" id="msgForm" method="dialog" novalidate>
+      <div class="dlg__head"><h2 id="msgDlgTitle">Mensaje de WhatsApp</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <p class="note" id="msgTo"></p>
+      <div class="fld"><label for="msgText">Mensaje</label><textarea id="msgText" rows="6" maxlength="1500"></textarea></div>
+      <div class="dlg__foot"><span class="spacer"></span><button class="btn btn--ghost-dark" type="button" data-close>Cancelar</button><button class="btn btn--wa-sm btn" type="submit">Abrir WhatsApp y registrar</button></div>
     </form>
   </dialog>
 

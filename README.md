@@ -44,6 +44,14 @@ brevant-web/
 - Seguridad del panel: cookie `__Host-` HttpOnly + Secure + SameSite=Strict firmada (HMAC, 8 h), bloqueo de 15 min tras 5 intentos fallidos, cabecera anti-CSRF, validación del tipo real de cada imagen (máx. 3 MB), bitácora de acciones y `noindex`.
 - Prueba local: crea `.dev.vars` con `ADMIN_PASSWORD="..."`, ejecuta `npx wrangler d1 migrations apply brevant-db --local` y luego `npx wrangler dev`.
 
+## Plataforma administrativa (`/admin`)
+
+Módulos: Inicio (indicadores y alertas), Clientes (CRM), Cotizaciones (PDF y conversión a venta), Ventas y pagos (comprobantes, deudas, gastos, rentabilidad), Marketing (segmentos, plantillas de WhatsApp, historial, consentimiento, venta cruzada), Proyectos y tareas (checklist con % de avance), Calendario, Analítica (comparación de periodos, exportación CSV/PDF), Servicios (catálogo que alimenta «Planes y precios» de la web), Carrusel, Bitácora y Configuración (datos de la empresa y copia de seguridad).
+
+- Base de datos: D1 `brevant-db`; esquema y cambios en `/migrations` (se aplican solos en cada despliegue).
+- Código del servidor: `src/index.js` (sesión, carrusel), `src/crm.js` (clientes, proyectos, tareas, archivos), `src/biz.js` (cotizaciones, ventas, servicios, calendario, marketing, analítica).
+- Copias: Time Travel de D1 (30 días) + descarga manual en Configuración.
+
 ## Medidas de seguridad
 
 | Medida | Dónde |

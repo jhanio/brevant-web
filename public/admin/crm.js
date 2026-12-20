@@ -35,8 +35,12 @@
 
   /* ---------- selects de formularios ---------- */
   opts($('#cfEstado'), ESTADOS);
-  opts($('#cfInteres'), svcList(), '— Ninguno —');
-  opts($('#pfServicio'), svcList(), '— Otro —');
+  function fillSvcSelects() {
+    opts($('#cfInteres'), svcList(), '— Ninguno —');
+    opts($('#pfServicio'), svcList(), '— Otro —');
+  }
+  fillSvcSelects();
+  doc.addEventListener('admin:services', fillSvcSelects);
   opts($('#pfEstado'), ESTADOS_P);
   opts($('#cEstado'), ESTADOS, 'Todos los estados');
 
@@ -176,6 +180,7 @@
     ['nombres', 'negocio', 'doc_num', 'celular', 'email', 'rubro', 'direccion', 'estado', 'servicio_interes', 'primer_contacto', 'proximo_seguimiento', 'notas'].forEach(function (k) {
       if (cForm.elements[k]) cForm.elements[k].value = v[k] || '';
     });
+    cForm.elements.consentimiento.checked = !!v.consentimiento;
     $('#clientMsg').textContent = '';
     cDlg.showModal();
     $('#cfNombres').focus();
@@ -184,7 +189,8 @@
   cForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = {};
-    Array.prototype.forEach.call(cForm.elements, function (el) { if (el.name) data[el.name] = el.value.trim(); });
+    Array.prototype.forEach.call(cForm.elements, function (el) { if (el.name && el.type !== 'checkbox') data[el.name] = el.value.trim(); });
+    data.consentimiento = cForm.elements.consentimiento.checked;
     if (!data.nombres) { $('#clientMsg').textContent = 'Escribe los nombres y apellidos.'; return; }
     var req = editingClient ? api('/clients/' + editingClient.id, { method: 'PATCH', json: data }) : api('/clients', { method: 'POST', json: data });
     req.then(function (j) {
@@ -229,6 +235,8 @@
     acts.appendChild(est);
     if (c.celular) { var wa = h('a', 'btn btn--wa-sm', 'WhatsApp'); wa.href = waClient(c.celular, c.nombres); wa.target = '_blank'; wa.rel = 'noopener noreferrer'; acts.appendChild(wa); }
     acts.appendChild(btn('Editar datos', 'btn btn--line btn--sm', function () { openClientForm(c); }));
+    acts.appendChild(btn('+ Cotización', 'btn btn--line btn--sm', function () { doc.dispatchEvent(new CustomEvent('ventas:new-quote', { detail: c.id })); }));
+    acts.appendChild(btn('+ Pago', 'btn btn--line btn--sm', function () { doc.dispatchEvent(new CustomEvent('ventas:new-payment', { detail: { client_id: c.id } })); }));
     acts.appendChild(btn('+ Nuevo proyecto', 'btn btn--primary btn--sm', function () { openProjectForm(null); }));
     head.appendChild(acts);
     box.appendChild(head);
@@ -240,7 +248,8 @@
     var mail = null; if (c.email) { mail = h('a', null, c.email); mail.href = 'mailto:' + c.email; }
     p1.appendChild(dl([
       ['Celular', c.celular], ['Correo', mail], [c.doc_tipo || 'Documento', c.doc_num], ['Rubro', c.rubro], ['Dirección', c.direccion],
-      ['Primer contacto', dmy(c.primer_contacto)], ['Servicio de interés', BA.svcName(c.servicio_interes)], ['Notas', c.notas]
+      ['Primer contacto', dmy(c.primer_contacto)], ['Servicio de interés', BA.svcName(c.servicio_interes)],
+      ['Promociones', c.consentimiento ? 'Acepta recibir promociones' + (c.consentimiento_fecha ? ' (desde ' + dmy(c.consentimiento_fecha) + ')' : '') : 'No ha dado su consentimiento'], ['Notas', c.notas]
     ]));
     grid.appendChild(p1);
 
@@ -301,6 +310,8 @@
       api('/clients/bulk', { method: 'POST', json: { action: 'delete', ids: [c.id] } }).then(function () { BA.go('clientes'); }).catch(err);
     }));
     box.appendChild(foot);
+
+    doc.dispatchEvent(new CustomEvent('crm:client', { detail: d }));
 
     if (focusProject) {
       var el = doc.getElementById('p-' + focusProject);
@@ -605,6 +616,10 @@
       if (pData) renderTasks();
     });
   });
+
+  BA.openClient = openClient;
+  BA.reloadClient = function () { if (current && current.client) loadClient(); };
+  BA.ESTADOS = ESTADOS;
 
   /* ---------- navegación ---------- */
   doc.addEventListener('admin:view', function (e) {

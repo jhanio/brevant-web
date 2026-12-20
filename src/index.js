@@ -15,8 +15,9 @@ const MAX_LOGIN_TRIES = 5;          // por IP cada 15 minutos
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const MAX_FILES = 12;
 const IMAGE_TYPES = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/avif': 'avif' };
-import { SEC_HEADERS, json, err, nowIso, uuid, enc, b64url, fromB64url, hmacKey, timingSafeEqualStr, clean, validIso, clientIp, audit, SERVICE_SLUGS } from './util.js';
+import { SEC_HEADERS, json, err, nowIso, uuid, enc, b64url, fromB64url, hmacKey, timingSafeEqualStr, clean, validIso, clientIp, audit, validSlug } from './util.js';
 import { crmRoutes } from './crm.js';
+import { bizRoutes, publicServices } from './biz.js';
 
 
 
@@ -76,7 +77,7 @@ function bannerFields(body, partial) {
   const out = {};
   const set = (k, v) => { if (v !== undefined) out[k] = v; };
   if ('title' in body || !partial) set('title', clean(body.title, 80) || 'Banner');
-  if ('service_slug' in body) set('service_slug', SERVICE_SLUGS.includes(body.service_slug) ? body.service_slug : null);
+  if ('service_slug' in body) set('service_slug', validSlug(body.service_slug) ? body.service_slug : null);
   if ('alt' in body) set('alt', clean(body.alt, 200));
   if ('wa_message' in body) set('wa_message', clean(body.wa_message, 500));
   if ('duration' in body) set('duration_sec', Math.max(2, Math.min(60, Math.round((parseFloat(body.duration) || 4.5) * 2) / 2)));
@@ -297,6 +298,8 @@ async function adminRoutes(req, env, url) {
   // Clientes, proyectos, tareas, comentarios y archivos
   const crm = await crmRoutes(req, env, path, method);
   if (crm) return crm;
+  const biz = await bizRoutes(req, env, path, method);
+  if (biz) return biz;
 
   return err('No encontrado', 404);
 }
@@ -311,6 +314,10 @@ export default {
       if (p === '/api/banners' && req.method === 'GET') {
         const banners = await publicBanners(env);
         return json({ banners }, 200, { 'Cache-Control': 'public, max-age=60' });
+      }
+
+      if (p === '/api/services' && req.method === 'GET') {
+        return json({ services: await publicServices(env) }, 200, { 'Cache-Control': 'public, max-age=60' });
       }
 
       const mm = /^\/api\/media\/([a-f0-9-]{36}\.(webp|jpg|png|avif))$/.exec(p);

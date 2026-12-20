@@ -841,7 +841,7 @@ button { font: inherit; }
 .need__opts button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .need__out { min-height: 1.4em; font-weight: 650; color: var(--blue); }
 
-.plans__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plans__grid { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .plan {
   position: relative; display: flex; flex-direction: column; padding: 24px 20px 20px;
   background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg);
@@ -870,7 +870,7 @@ button { font: inherit; }
 .plan__more:hover { background: var(--sky-100); }
 .plan--hot { border-color: var(--sky); }
 .plan--hot::before {
-  content: "Vende 24/7"; position: absolute; top: -12px; right: 16px;
+  content: attr(data-badge); position: absolute; top: -12px; right: 16px;
   font: 700 11px/1 var(--ff-head); letter-spacing: .06em; text-transform: uppercase;
   background: var(--sky); color: #fff; padding: 6px 10px; border-radius: 999px;
 }
@@ -995,3 +995,15 @@ html.dlg-open { overflow: hidden; }
   .promo__ctrls { grid-row: auto; }
   .need__opts button { font-size: 14px; padding: 9px 13px; }
 }
+
+/* Promociones y galería (catálogo administrado desde el panel) */
+.plan__price { flex-wrap: wrap; }
+.plan__price del { flex-basis: 100%; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1; }
+.extras__price del { color: var(--muted); font-size: 14px; font-weight: 600; margin-right: 4px; }
+.plan--dark .plan__price del { color: rgba(225, 236, 255, .6); }
+.plan__price .is-q { font-size: 22px; }
+.plan__promo { margin-top: 6px; font-size: 13px; font-weight: 700; color: #c2410c; }
+.plan--dark .plan__promo { color: #fdba74; }
+.sd__promo { display: block; font-size: 12.5px; color: #c2410c; font-weight: 700; margin-top: 2px; }
+.sd__gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
+.sd__gal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }

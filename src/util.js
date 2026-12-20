@@ -68,3 +68,9 @@ export async function audit(env, req, action, detail) {
 
 export const SERVICE_SLUGS = ['emprendedor-digital', 'catalogo-digital', 'tienda-digital-pro', 'negocio-smart', 'business-360',
   'consultoria-1a1', 'automatizacion', 'reservas-citas', 'mantenimiento', 'desarrollo-personalizado'];
+
+// Cualquier servicio del catálogo (los servicios ahora se crean desde el panel)
+export const validSlug = (s) => typeof s === 'string' && /^[a-z0-9][a-z0-9-]{1,59}$/.test(s);
+
+// Fecha de hoy en Lima (YYYY-MM-DD)
+export const hoyLima = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);

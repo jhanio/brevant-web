@@ -164,7 +164,7 @@
     head.appendChild(h('p', 'sd__lema', s.lema));
     var meta = h('div', 'sd__meta');
     var p1 = h('div', 'sd__price'); p1.appendChild(h('small', null, 'Precio'));
-    if (s.precioPromo) { var del = h('del', null, s.precio); p1.appendChild(del); p1.appendChild(h('b', null, s.precioPromo)); }
+    if (s.precioPromo) { var del = h('del', null, s.precio); p1.appendChild(del); p1.appendChild(h('b', null, s.precioPromo)); if (s.promoHasta) p1.appendChild(h('small', 'sd__promo', 'Promoción hasta el ' + s.promoHasta)); }
     else p1.appendChild(h('b', null, s.precio));
     var p2 = h('div', 'sd__time'); p2.appendChild(h('small', null, 'Tiempo estimado')); p2.appendChild(h('b', null, s.plazo));
     meta.appendChild(p1); meta.appendChild(p2);
@@ -172,6 +172,11 @@
     dlgBody.appendChild(head);
 
     dlgBody.appendChild(h('p', 'sd__desc', s.desc));
+    if (s.imagenes && s.imagenes.length) {
+      var gal = h('div', 'sd__gal');
+      s.imagenes.forEach(function (u) { var im = doc.createElement('img'); im.src = u; im.alt = s.nombre; im.loading = 'lazy'; gal.appendChild(im); });
+      dlgBody.appendChild(gal);
+    }
     var grid = h('div', 'sd__grid');
     grid.appendChild(list('Qué incluye', s.incluye, 'sd__list sd__list--check'));
     grid.appendChild(list('Beneficios para ti', s.beneficios, 'sd__list sd__list--star'));
@@ -271,6 +276,104 @@
       }
     });
   });
+
+
+  /* ======================================================
+     Catálogo desde el panel (/api/services). El HTML trae una copia por defecto.
+     ====================================================== */
+  function soles(c) { var d = c % 100 ? 2 : 0; return 'S/ ' + (c / 100).toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function dm(d) { if (!d) return ''; var p = d.split('-'); return p[2] + '/' + p[1]; }
+  function fromApi(x) {
+    var precio = x.precio_cents === null || x.precio_cents === undefined ? 'Previa cotización' : (x.desde ? 'Desde ' : '') + soles(x.precio_cents);
+    var promo = x.precio_promo_cents !== null && x.precio_promo_cents !== undefined ? (x.desde ? 'Desde ' : '') + soles(x.precio_promo_cents) : null;
+    return {
+      tipo: x.tipo === 'paquete' ? 'Paquete' : 'Servicio', nombre: x.nombre, precio: precio, precioPromo: promo, promoHasta: promo && x.promo_fin ? dm(x.promo_fin) : '',
+      plazo: x.plazo || 'Según requerimientos', lema: x.lema || '', desc: x.descripcion || '', incluye: x.incluye || [], beneficios: x.beneficios || [],
+      para: x.para || '', alcance: { si: x.alcance_si || [], no: x.alcance_no || [] }, imagenes: x.imagenes || [],
+      ejemplo: x.ejemplo_url ? { nombre: x.ejemplo_nombre || 'Ver ejemplo', url: x.ejemplo_url } : null,
+      wa: x.wa_message || ('Hola, estoy interesado en ' + x.nombre + '. Me gustaría recibir más información.'), _raw: x
+    };
+  }
+  var WA_SVG = '<svg aria-hidden="true"><use href="#i-wa"/></svg>';
+  function waBtn(cls, slug, label) {
+    var a = h('a', cls); a.href = waUrl(SERVICES[slug].wa); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.innerHTML = WA_SVG; a.appendChild(doc.createTextNode(label)); return a;
+  }
+  function detailBtn(cls, slug, label) { var b = h('button', cls, label); b.type = 'button'; b.setAttribute('data-detail', slug); return b; }
+  function priceNode(cls, x, S) {
+    var p = h('p', cls);
+    if (x.precio_cents === null || x.precio_cents === undefined) { p.appendChild(h('b', 'is-q', 'Previa cotización')); return p; }
+    if (x.desde) p.appendChild(h('small', null, 'Desde'));
+    if (S.precioPromo) { p.appendChild(h('del', null, soles(x.precio_cents))); p.appendChild(h('b', null, soles(x.precio_promo_cents))); }
+    else p.appendChild(h('b', null, soles(x.precio_cents)));
+    return p;
+  }
+  function renderCatalog(list) {
+    var grid = $('.plans__grid'), extras = $('.extras__list');
+    if (!grid || !list.length) return;
+    var nuevos = {};
+    list.forEach(function (x) { nuevos[x.slug] = fromApi(x); });
+    Object.keys(SERVICES).forEach(function (k) { delete SERVICES[k]; });
+    Object.keys(nuevos).forEach(function (k) { SERVICES[k] = nuevos[k]; });
+
+    var paq = list.filter(function (x) { return x.tipo === 'paquete'; });
+    var comp = list.filter(function (x) { return x.tipo !== 'paquete'; });
+    grid.textContent = '';
+    grid.style.setProperty('--n', String(Math.min(5, Math.max(1, paq.length))));
+    paq.forEach(function (x) {
+      var S = SERVICES[x.slug];
+      var a = h('article', 'plan is-in' + (x.destacado ? ' plan--hot' : '') + (x.estilo === 'oscuro' ? ' plan--dark' : '') + (S.precioPromo ? ' plan--promo' : ''));
+      a.setAttribute('data-plan', x.slug);
+      if (x.destacado) a.setAttribute('data-badge', x.insignia || 'Destacado');
+      if (x.tag) a.appendChild(h('p', 'plan__tag', x.tag));
+      a.appendChild(h('h3', null, x.nombre));
+      if (x.lema) a.appendChild(h('p', 'plan__lema', x.lema.replace(/\.?$/, '.')));
+      a.appendChild(priceNode('plan__price', x, S));
+      if (S.precioPromo && S.promoHasta) a.appendChild(h('p', 'plan__promo', '¡Promoción hasta el ' + S.promoHasta + '!'));
+      var t = h('p', 'plan__time'); t.innerHTML = '<svg aria-hidden="true"><use href="#i-clock"/></svg>'; t.appendChild(doc.createTextNode(x.plazo ? 'Entrega: ' + x.plazo : 'Plazo según requerimientos')); a.appendChild(t);
+      var ul = h('ul', 'plan__list');
+      (x.bullets.length ? x.bullets : x.incluye.slice(0, 4)).forEach(function (b) { var li = h('li'); li.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>'; li.appendChild(doc.createTextNode(b)); ul.appendChild(li); });
+      a.appendChild(ul);
+      var c = h('div', 'plan__ctas');
+      c.appendChild(waBtn('btn btn--wa btn--block', x.slug, 'Lo quiero'));
+      c.appendChild(detailBtn('plan__more', x.slug, 'Ver detalle'));
+      a.appendChild(c);
+      grid.appendChild(a);
+    });
+    var note = $('.plans__note'); if (note) note.hidden = true;
+    var swipe = $('.plans__swipe'); if (swipe) swipe.textContent = 'Desliza para ver los ' + paq.length + ' planes →';
+    if (extras) {
+      extras.textContent = '';
+      comp.forEach(function (x) {
+        var S = SERVICES[x.slug];
+        var li = h('li');
+        var info = h('div', 'extras__info'); info.appendChild(h('b', null, x.nombre)); info.appendChild(h('span', null, x.plazo || 'Según requerimientos'));
+        li.appendChild(info);
+        var pr = h('p', 'extras__price' + (x.precio_cents === null || x.precio_cents === undefined ? ' extras__price--q' : ''));
+        if (x.precio_cents === null || x.precio_cents === undefined) pr.textContent = 'Previa cotización';
+        else {
+          if (x.desde) { pr.appendChild(h('small', null, 'Desde')); pr.appendChild(doc.createTextNode(' ')); }
+          if (S.precioPromo) { pr.appendChild(h('del', null, soles(x.precio_cents))); pr.appendChild(doc.createTextNode(' ' + soles(x.precio_promo_cents))); }
+          else pr.appendChild(doc.createTextNode(soles(x.precio_cents)));
+        }
+        li.appendChild(pr);
+        var ct = h('div', 'extras__ctas');
+        ct.appendChild(detailBtn('plan__more', x.slug, 'Detalle'));
+        ct.appendChild(waBtn('btn btn--wa btn--sm', x.slug, x.precio_cents === null || x.precio_cents === undefined ? 'Cotizar' : 'Consultar'));
+        li.appendChild(ct);
+        extras.appendChild(li);
+      });
+      var ex = $('.extras'); if (ex) ex.hidden = !comp.length;
+    }
+    $$('.need__opts button').forEach(function (b) { b.hidden = !SERVICES[b.getAttribute('data-pick')]; });
+    fromHash();
+  }
+  if (window.fetch && $('.plans__grid')) {
+    fetch('/api/services', { headers: { Accept: 'application/json' }, credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (j && Array.isArray(j.services) && j.services.length) renderCatalog(j.services); })
+      .catch(function () { /* se mantiene el catálogo incluido en el HTML */ });
+  }
 
   /* ======================================================
      Carrusel de banners (se configura desde /admin)

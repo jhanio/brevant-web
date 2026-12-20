@@ -77,7 +77,15 @@
   /* ---------- vistas ---------- */
   var vLogin = $('#viewLogin'), vApp = $('#viewApp');
   function showLogin(msg) { vApp.hidden = true; vLogin.hidden = false; $('#loginMsg').textContent = msg || ''; $('#pw').focus(); }
-  function showApp() { vLogin.hidden = true; vApp.hidden = false; go('home'); }
+  function showApp() { vLogin.hidden = true; vApp.hidden = false; loadServices(); go('home'); }
+  // El catálogo de servicios se administra desde el panel: actualiza la lista usada en los selects
+  function loadServices() {
+    return api('/services').then(function (j) {
+      SERVICES.length = 1;
+      (j.services || []).forEach(function (s) { SERVICES.push([s.slug, s.nombre, s.wa_message || '', s]); });
+      doc.dispatchEvent(new CustomEvent('admin:services'));
+    }).catch(function () {});
+  }
 
   $('#loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -446,7 +454,7 @@
     }).catch(function () {});
   }
 
-  window.BA = { api: api, h: h, $: $, $$: $$, go: go, fmt: fmt, waUrl: waUrl, SERVICES: SERVICES, svcName: svcName, alertErr: alertErr };
+  window.BA = { loadServices: function () { return loadServices(); }, api: api, h: h, $: $, $$: $$, go: go, fmt: fmt, waUrl: waUrl, SERVICES: SERVICES, svcName: svcName, alertErr: alertErr };
 
   /* ---------- inicio ---------- */
   api('/me').then(function (j) {
