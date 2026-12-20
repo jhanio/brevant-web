@@ -468,9 +468,9 @@
   function go(i, user) {
     if (!slides.length) return;
     idx = (i + slides.length) % slides.length;
-    track.style.transform = 'translateX(' + (-100 * idx) + '%)';
     slides.forEach(function (s, j) {
       var on = j === idx;
+      s.classList.toggle('is-active', on);
       s.setAttribute('aria-hidden', String(!on));
       $$('a', s).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
     });

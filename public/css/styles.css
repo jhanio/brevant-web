@@ -777,8 +777,13 @@ button { font: inherit; }
 }
 .promo[hidden] { display: none; }
 .promo__view { position: relative; overflow: hidden; }
-.promo__track { display: flex; transition: transform .55s var(--ease); will-change: transform; touch-action: pan-y; }
-.promo__slide { flex: 0 0 100%; min-width: 0; }
+.promo__track { display: grid; touch-action: pan-y; }
+/* Fundido suave entre banners (en lugar de deslizar) */
+.promo__slide { grid-area: 1 / 1; min-width: 0; visibility: hidden; z-index: 0; transition: visibility 0s linear 1.2s; }
+.promo__slide.is-active { visibility: visible; z-index: 1; transition: none; animation: promoIn 1.2s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes promoIn { from { opacity: 0; } to { opacity: 1; } }
+.promo__slide img { transform: scale(1.045); transition: transform 6s cubic-bezier(.25, .1, .25, 1); will-change: transform; }
+.promo__slide.is-active img { transform: scale(1); }
 .promo__link { display: block; }
 .promo__link img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
 .promo__nav {
@@ -811,7 +816,7 @@ button { font: inherit; }
 .promo__dot.is-on::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: left; transform: scaleX(1); }
 .promo__dot.is-on.run::after { animation: promoFill var(--dur, 6s) linear both; }
 .promo.is-paused .promo__dot.is-on::after { animation-play-state: paused; }
-.promo.no-anim .promo__track { transition: none; }
+.promo.no-anim .promo__slide img { transform: none; transition: none; }
 @keyframes promoFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .promo__toggle {
   width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
