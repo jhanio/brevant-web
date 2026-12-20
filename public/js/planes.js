@@ -286,8 +286,8 @@
   var slides = [];
   var idx = 0;
   var timer = null;
-  var paused = reduceMotion;
-  var hovering = false;
+  var paused = false;      // solo se pausa con el botón ⏸ (o si la pestaña está oculta)
+  var kbFocus = false;     // pausa breve mientras se navega con teclado dentro del carrusel
 
   function build(data) {
     track.textContent = '';
@@ -313,7 +313,7 @@
       var img = doc.createElement('img');
       img.src = b.image_url; img.alt = b.alt || b.title || 'Promoción de Brevant Consulting';
       img.width = 1600; img.height = 533; img.decoding = 'async';
-      if (i > 0) img.loading = 'lazy';
+      if (i > 0) img.setAttribute('fetchpriority', 'low');
       pic.appendChild(img); a.appendChild(pic); li.appendChild(a);
       track.appendChild(li);
     });
@@ -354,7 +354,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || hovering || slides.length < 2) return;
+    if (paused || kbFocus || doc.hidden || slides.length < 2) return;
     var secs = Math.max(2, Math.min(60, Number(slides[idx].dataset.duration) || 4.5));
     car.style.setProperty('--dur', secs + 's');
     var dot = dotsBox.children[idx];
@@ -392,10 +392,13 @@
   prev.addEventListener('click', function () { go(idx - 1, true); });
   next.addEventListener('click', function () { go(idx + 1, true); });
   toggle.addEventListener('click', function () { setPaused(!paused); });
-  car.addEventListener('mouseenter', function () { hovering = true; car.classList.add('is-hover'); clearTimeout(timer); });
-  car.addEventListener('mouseleave', function () { hovering = false; car.classList.remove('is-hover'); schedule(); });
-  car.addEventListener('focusin', function () { hovering = true; clearTimeout(timer); });
-  car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) { hovering = false; schedule(); } });
+  // El carrusel sigue avanzando aunque el mouse esté encima (solo muestra las flechas).
+  car.addEventListener('mouseenter', function () { car.classList.add('is-hover'); });
+  car.addEventListener('mouseleave', function () { car.classList.remove('is-hover'); });
+  car.addEventListener('focusin', function (e) {
+    if (e.target.matches && e.target.matches(':focus-visible')) { kbFocus = true; clearTimeout(timer); }
+  });
+  car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget) && kbFocus) { kbFocus = false; schedule(); } });
   car.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, true); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, true); }
@@ -411,14 +414,20 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1), true);
   }, { passive: true });
 
-  if (reduceMotion) { toggle.setAttribute('aria-pressed', 'true'); car.classList.add('is-paused'); }
+  if (reduceMotion) car.classList.add('no-anim'); // cambia sin deslizar, pero sigue avanzando
   init(); // banners por defecto incluidos en el HTML
 
   // Banners vigentes desde el panel (programados por fecha)
   if (window.fetch) {
     fetch('/api/banners', { headers: { Accept: 'application/json' }, credentials: 'omit' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { if (j && Array.isArray(j.banners)) build(j.banners); })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.banners)) return;
+        // Solo reconstruye si el panel cambió algo (evita reiniciar el carrusel al cargar)
+        var now = slides.map(function (s) { return [$('img', s).getAttribute('src'), s.dataset.duration, s.dataset.wa].join('|'); }).join('#');
+        var api = j.banners.map(function (b) { return [b.image_url, String(b.duration), b.wa_message || ''].join('|'); }).join('#');
+        if (now !== api) build(j.banners);
+      })
       .catch(function () { /* se mantienen los banners por defecto */ });
   }
 })();
