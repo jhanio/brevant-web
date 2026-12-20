@@ -163,7 +163,7 @@ async function metrics(env, from, to) {
   const [ing, gas, nuevos, recurr, cot, ent, pend, vencidas, sv, durs] = await Promise.all([
     env.DB.prepare('SELECT COALESCE(SUM(monto_cents),0) s, COUNT(*) n FROM payments WHERE deleted_at IS NULL AND fecha BETWEEN ? AND ?').bind(from, to).first(),
     env.DB.prepare('SELECT COALESCE(SUM(monto_cents),0) s FROM expenses WHERE deleted_at IS NULL AND fecha BETWEEN ? AND ?').bind(from, to).first(),
-    env.DB.prepare('SELECT COUNT(*) n FROM clients WHERE deleted_at IS NULL AND date(created_at, '-5 hours') BETWEEN ? AND ?').bind(from, to).first(),
+    env.DB.prepare(`SELECT COUNT(*) n FROM clients WHERE deleted_at IS NULL AND date(created_at, '-5 hours') BETWEEN ? AND ?`).bind(from, to).first(),
     env.DB.prepare(`SELECT COUNT(*) n FROM (SELECT client_id FROM projects WHERE deleted_at IS NULL AND estado != 'cancelado' GROUP BY client_id HAVING COUNT(*) > 1
       AND MAX(date(created_at, '-5 hours')) BETWEEN ? AND ?)`).bind(from, to).first(),
     env.DB.prepare(`SELECT estado, COUNT(*) n, COALESCE(SUM(total_cents),0) s FROM quotes WHERE deleted_at IS NULL AND fecha BETWEEN ? AND ? GROUP BY estado`).bind(from, to).all(),
